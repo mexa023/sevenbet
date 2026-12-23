@@ -766,7 +766,12 @@ Bahar|Bahar|Бахар
 Siz yutdi|You win|Вы выиграли
 Diler yutdi|Dealer wins|Победил дилер
 Andar yutdi|Andar wins|Выиграл Андар
-Bahar yutdi|Bahar wins|Выиграл Бахар`
+Bahar yutdi|Bahar wins|Выиграл Бахар
+TABRIKLAYMIZ!|CONGRATULATIONS!|ПОЗДРАВЛЯЕМ!
+GAROV QAYTDI|BET RETURNED|СТАВКА ВОЗВРАЩЕНА
+YANA BIR BOR URINIB KO‘RING!|TRY AGAIN!|ПОПРОБУЙТЕ ЕЩЁ РАЗ!
+OMADSIZLIK|NO LUCK|НЕУДАЧА
+YUTUQ|WIN|ВЫИГРЫШ`
   .split('\n')
   .map((v) => v.split('|'));
 

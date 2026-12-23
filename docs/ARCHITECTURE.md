@@ -131,7 +131,7 @@ export default {
 };
 ```
 
-`k` — dvigatel beradigan yordamchilar: `rand`, `shuffle`, `seq`, `grid`, `button`, `cards`, `label`, `finish`, `later`, `draw`. Modul dvigatelni import qilmaydi. Yangi o‘yin qo‘shish: modulni `titles/index.js` reestriga yozing, `data/games.js` da nom, studiya, qoida, guruh va `winUp` qo‘shing, `features/games/cards.js` dagi `vectorArt` ga muqova bering.
+`k` — dvigatel beradigan yordamchilar: `rand`, `shuffle`, `seq`, `grid`, `button`, `cards`, `label`, `finish`, `later`, `draw`. Modul dvigatelni import qilmaydi. Yangi o‘yin qo‘shish: modulni `titles/index.js` reestriga yozing, `data/games.js` da nom, studiya, qoida, guruh va `winUp` qo‘shing, muqovani `media/covers2.webp` sprite’iga (4×2, har katak 512 px) qo‘shing va `data/games.js` dagi `themes` ga taxta ranglarini yozing.
 
 ## Demo pul qoidalari
 

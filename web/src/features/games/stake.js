@@ -1,4 +1,5 @@
 import { pref, acct } from '../../core/storage.js';
+import { themes } from '../../data/games.js';
 
 // Demo garov: eng kami 3 000 сўм, faqat mahalliy demo balansdan yechiladi.
 const MIN = 3000,
@@ -13,4 +14,7 @@ function setStake(v) {
 // 25 ochko — garov qaytadi, 50 ochko — ikki baravar, 0 — garov yutqaziladi.
 const payout = (pts, s) => Math.round((s * pts) / 25 / 100) * 100;
 
-export { MIN, MAX, steps, money, stake, maxStake, setStake, payout };
+// Har bir o‘yin taxtasining ranglari (data/games.js → themes).
+const themeStyle = (id) => '--g1:' + (themes[id] || themes[0])[0] + ';--g2:' + (themes[id] || themes[0])[1];
+
+export { MIN, MAX, steps, money, stake, maxStake, setStake, payout, themeStyle };

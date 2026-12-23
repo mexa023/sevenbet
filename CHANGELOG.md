@@ -2,10 +2,17 @@
 
 Versiya — `package.json` dagi `version`, yig‘ilish — Android `versionCode`.
 
+## 1.7 · yig‘ilish 16 — O‘yin dizayni
+
+- Yangi 8 o‘yinning muqovalari Gemini bilan matnli tavsif asosida yaratildi (`media/covers2.webp`, 4×2 sprite). Spinbetter rasmlari namuna sifatida ishlatilmadi.
+- Har bir o‘yinning o‘z taxtasi: ranglar `data/games.js` → `themes`, taxta orqasida o‘yin muqovasi xira fon sifatida.
+- Haqiqiy ko‘rinishdagi kartalar: burchakda qiymat va belgi, yopiq karta naqshli.
+- Natija taxta ustida lenta ko‘rinishida (YUTUQ yoki OMADSIZLIK), holat plitasida TABRIKLAYMIZ! yoki YANA BIR BOR URINIB KO‘RING!; pastda garov tugmalari va Play qaytadi.
+
 ## 1.6 · yig‘ilish 15 — O‘yinlar
 
 - O‘yin endi o‘yin oldi taxtasining o‘zida o‘ynaladi: sarlavha va demo balans ko‘rinib turadi, taxtada holat, o‘yin maydoni va garov, pastda o‘yin tugmalari; yakunda natija taxtada va katta “Yana o‘ynash” tugmasi.
-- 8 ta yangi o‘yin (o‘z nomlari va vektor muqovalari bilan): Oltin tanga, Uch stakan, Yuqori-past, Mina maydoni, Kubik dueli, Karta jangi, Toj va langar, Andar Bahar. Jami 24 ta o‘yin.
+- 8 ta yangi o‘yin (o‘z nomlari bilan): Oltin tanga, Uch stakan, Yuqori-past, Mina maydoni, Kubik dueli, Karta jangi, Toj va langar, Andar Bahar. Jami 24 ta o‘yin.
 - Yangi o‘yinlar `features/games/titles/` da alohida modullar: `init`, `view`, `move`. Dvigatel ularga `kit` yordamchilarini beradi.
 - Sinov: yangi o‘yinlarning har biri yakunlanadi, Mina maydonida olish (cash out) tekshiriladi.
 

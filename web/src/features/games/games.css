@@ -1170,25 +1170,10 @@
   text-align: center;
   color: #c9b8dc;
 }
-/* Vektor muqovalar (16+ o‘yinlar) */
-.poster.vec {
-  display: grid;
-  place-items: center;
-  background: radial-gradient(circle at 50% 36%, var(--a), var(--b) 74%);
-}
-.poster.vec:before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(120deg, transparent 38%, #ffffff2e 48%, transparent 58%),
-    repeating-radial-gradient(circle at 18% 22%, #ffffff17 0 2px, transparent 2px 13px);
-}
-.poster.vec b {
-  position: relative;
-  font-size: 54cqmin;
-  line-height: 1;
-  filter: drop-shadow(0 6px 10px #0009);
+/* 16–23 o‘yinlar muqovalari */
+.poster.p2 > span {
+  background-image: url(../../media/covers2.webp);
+  background-size: 400% 200%;
 }
 /* Yangi o‘yin maydonlari */
 .coin {
@@ -1306,4 +1291,96 @@
 }
 .abJoker {
   margin-bottom: 6px;
+}
+/* Har bir o‘yinning o‘z taxtasi: ranglar (--g1/--g2) va xira muqova foni */
+.gTable[style] {
+  background: linear-gradient(180deg, var(--g2), #0c0612 85%);
+}
+.gTable[style] .gBoard {
+  background: radial-gradient(circle at 50% 40%, var(--g1), var(--g2) 70%);
+  isolation: isolate;
+}
+.gBack {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  border-radius: inherit;
+  opacity: 0.3;
+  filter: blur(16px) saturate(1.4);
+}
+.gBack .poster {
+  width: 100%;
+  height: 100%;
+}
+.gSide {
+  z-index: 2;
+}
+/* Haqiqiy karta ko‘rinishi */
+.poker .pc {
+  position: relative;
+  width: 58px;
+  height: 84px;
+  border-radius: 8px;
+  background: linear-gradient(160deg, #ffffff, #f1efe8);
+  color: #141414;
+  box-shadow: 0 6px 14px #0007;
+  display: grid;
+  place-items: center;
+}
+.poker .pc b {
+  font-size: 34px;
+  line-height: 1;
+}
+.poker .pc i {
+  position: absolute;
+  top: 4px;
+  left: 5px;
+  font: normal 700 13px/13px Roboto, Arial, sans-serif;
+  text-align: center;
+}
+.poker .pc i.rot {
+  top: auto;
+  left: auto;
+  right: 5px;
+  bottom: 4px;
+  transform: rotate(180deg);
+}
+.poker .pc.redSuit {
+  color: #d42245;
+}
+.poker .pc.back {
+  background: repeating-linear-gradient(45deg, #6c1aa6 0 7px, #8e2fd0 7px 14px);
+  border: 3px solid #fff;
+}
+/* Natija lentasi taxta ustida */
+.inPlay .reward.band {
+  position: absolute;
+  left: -16px;
+  right: -16px;
+  top: 42%;
+  transform: translateY(-50%);
+  z-index: 3;
+  margin: 0;
+  padding: 12px 8px;
+  border-radius: 0;
+  background: linear-gradient(90deg, transparent, #1a0b2ee8 12%, #1a0b2ee8 88%, transparent);
+  border-top: 1px solid #c46cf088;
+  border-bottom: 1px solid #c46cf088;
+  line-height: 24px;
+}
+.inPlay .reward.band b {
+  font-size: 20px;
+  color: #f0c94a;
+  letter-spacing: 0.5px;
+}
+.inPlay .reward.band.won b {
+  color: #7dff8a;
+}
+.inPlay .reward.band small {
+  color: #d8c8ea;
+  margin: 0;
+}
+.inPlay #gControls .gQuick {
+  padding-top: 16px;
 }

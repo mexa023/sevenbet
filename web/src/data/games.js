@@ -125,6 +125,34 @@ const winUp = [
 ];
 const best = [3, 4, 8, 12, 15, 19, 22];
 
+// O‘yin taxtasi ranglari [yorug‘, to‘q] — har bir o‘yin o‘z muqovasiga mos.
+const themes = [
+  ['#1f8a7a', '#08332f'],
+  ['#6a2bbd', '#170a33'],
+  ['#1f5fbf', '#081a3a'],
+  ['#b7791f', '#3a1f05'],
+  ['#3aa0d8', '#0a2840'],
+  ['#3b2a8f', '#0b0825'],
+  ['#1f9a5a', '#062a17'],
+  ['#7a2fb0', '#1d0833'],
+  ['#c4661c', '#3a1606'],
+  ['#c2185b', '#3a0418'],
+  ['#2e7d32', '#0b2a0d'],
+  ['#b71c1c', '#360707'],
+  ['#1e4f8f', '#0a1630'],
+  ['#0f7fb0', '#052a3d'],
+  ['#8e44ad', '#260a33'],
+  ['#c79a2e', '#3a2a05'],
+  ['#7b3fbf', '#22093a'],
+  ['#138a7d', '#05302b'],
+  ['#1a5fd0', '#071d45'],
+  ['#178a4a', '#05301a'],
+  ['#b3261e', '#3a0806'],
+  ['#5b2bb5', '#170a3a'],
+  ['#1d3f8f', '#08142e'],
+  ['#b0233a', '#3a0710'],
+];
+
 // Promo sahifasidagi turnirlar: [muqova, sovrin, nom, boshlanish (kun), davomiylik (kun), bosqichli].
 const tours = [
   [13, '120 000 ochko', 'Omad uchun kurash', -9, 11, true],
@@ -146,4 +174,5 @@ export {
   winUp,
   best,
   tours,
+  themes,
 };

@@ -2,6 +2,7 @@ import { session } from '../../core/session.js';
 import { btn, app, $, icon, msg } from '../../ui/elements.js';
 import { cover } from './cards.js';
 import { games, rules } from '../../data/games.js';
+import { themeStyle } from './stake.js';
 import { scores, save, acct } from '../../core/storage.js';
 import { payout, money } from './stake.js';
 import { flip } from '../../core/helpers.js';
@@ -41,7 +42,7 @@ function kit(g) {
     button,
     label: cardLabel,
     cards: (list, hidden = false) =>
-      hidden ? '<div class="poker">' + list.map(() => '<span>◆</span>').join('') + '</div>' : hand(list),
+      hidden ? '<div class="poker">' + list.map(() => '<span class="pc back"></span>').join('') + '</div>' : hand(list),
     finish: (points, text) => finish(g, points, text),
     later: (delay, fn) => later(g, delay, fn),
     draw: () => draw(g),
@@ -92,7 +93,11 @@ function play() {
   titles[session.arg]?.init(g, kit(g));
   // O‘yin o‘yin oldi taxtasining o‘zida o‘ynaladi: sarlavha, garov va boshqaruv joyida qoladi.
   $('main').innerHTML =
-    '<div class="gTable inPlay"><div class="gBoard"><div class="gTitle" id="gStatus"></div><div class="gSide">' +
+    '<div class="gTable inPlay" style="' +
+    themeStyle(session.arg) +
+    '"><div class="gBoard"><span class="gBack">' +
+    cover(session.arg) +
+    '</span><div class="gTitle" id="gStatus"></div><div class="gSide">' +
     btn('rules', icon('help_outline'), '', 'Qoidalar') +
     '</div><div id="playzone"></div><div class="gStake">Garov · ' +
     money(session.stakeNow || 0) +
@@ -179,20 +184,20 @@ function handTotal(hand) {
   }
   return aces && n <= 11 ? n + 10 : n;
 }
+// Haqiqiy karta ko‘rinishi: burchakda qiymat, o‘rtada katta belgi; yopiq karta naqshli.
 function hand(hand, hide = false) {
   return (
     '<div class="poker">' +
     hand
-      .map(
-        (v, j) =>
-          '<span class="' +
-          (v >= 26 ? 'redSuit' : '') +
-          '">' +
-          (j && hide
-            ? '◆'
-            : 'A 2 3 4 5 6 7 8 9 10 J Q K'.split(' ')[v % 13] + '♠♣♥♦'[Math.floor(v / 13)]) +
-          '</span>',
-      )
+      .map((v, j) => {
+        if (j && hide) return '<span class="pc back"></span>';
+        const r = 'A 2 3 4 5 6 7 8 9 10 J Q K'.split(' ')[v % 13],
+          suit = '♠♣♥♦'[Math.floor(v / 13)];
+        return (
+          '<span class="pc' + (v >= 26 ? ' redSuit' : '') + '"><i>' + r + '<br>' + suit + '</i><b>' + suit +
+          '</b><i class="rot">' + r + '<br>' + suit + '</i></span>'
+        );
+      })
       .join('') +
     '</div>'
   );
@@ -318,24 +323,34 @@ function draw(g) {
     );
     controls = button(16, 'Natija · ' + g.opened.length + '/4');
   }
-  $('#gStatus').innerHTML = g.ended ? 'Tur yakunlandi' : info || games[id];
+  $('#gStatus').innerHTML = g.ended
+    ? g.win > g.stake
+      ? 'TABRIKLAYMIZ!'
+      : g.win === g.stake && g.win
+        ? 'GAROV QAYTDI'
+        : 'YANA BIR BOR URINIB KO‘RING!'
+    : info || games[id];
   z.innerHTML =
     '<div class="gameBoard">' +
     board +
     '</div>' +
     (g.ended
-      ? '<div class="reward"><b>+' +
-        g.pts +
-        ' ochko</b><div>' +
+      ? '<div class="reward band ' +
+        (g.win > g.stake ? 'won' : '') +
+        '"><b>' +
+        (g.win ? 'YUTUQ · ' + money(g.win) : 'OMADSIZLIK') +
+        '</b><div>' +
         g.end +
-        '</div><div class="winLine">Yutuq · ' +
-        money(g.win || 0) +
-        '</div></div>'
+        '</div><small>+' +
+        g.pts +
+        ' ochko</small></div>'
       : '');
   $('#gControls').innerHTML = g.ended
-    ? '<div class="gPlayRow">' +
-      btn('finishGame', icon('close'), 'gRound', 'Chiqish') +
-      btn('play', icon('replay'), 'gPlay', 'Yana o‘ynash') +
+    ? '<div class="gQuick">' +
+      ['MIN', 'X2', 'X/2', 'MAX'].map((t, k) => btn('stake:' + k, t)).join('') +
+      '</div><div class="gPlayRow">' +
+      btn('stakePick', icon('toll'), 'gRound', 'Garov') +
+      btn('play', icon('play_arrow'), 'gPlay', 'Yana o‘ynash') +
       btn('gHistory', icon('history'), 'gRound', 'Tarix') +
       '</div>'
     : '<div class="gameCtrl">' + controls + '</div>';

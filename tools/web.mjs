@@ -24,7 +24,7 @@ await build({
   },
   charset: 'utf8',
   assetNames: 'media/[name]',
-  loader: { '.otf': 'file', '.png': 'file' },
+  loader: { '.otf': 'file', '.png': 'file', '.webp': 'file' },
   outdir,
   logLevel: 'info',
 });

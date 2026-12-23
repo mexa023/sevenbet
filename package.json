@@ -1,6 +1,6 @@
 {
   "name": "sevenbet-android",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -17,6 +17,6 @@
   },
   "description": "Sevenbet — oflayn Android demo (WebView), o‘zbek, ingliz va rus tillarida.",
   "sevenbet": {
-    "build": 15
+    "build": 16
   }
 }

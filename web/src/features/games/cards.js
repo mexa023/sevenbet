@@ -2,38 +2,19 @@ import { btn, ib } from '../../ui/elements.js';
 import { games, studios, studioOf } from '../../data/games.js';
 import { db } from '../../core/storage.js';
 
-// 16+ o‘yinlar uchun vektor muqova: [yorug‘ rang, to‘q rang, belgi].
-const vectorArt = {
-  16: ['#ffd25e', '#8a4b00', '🪙'],
-  17: ['#ff7a7a', '#5a0f14', '🥤'],
-  18: ['#6cc3ff', '#0b2a6f', '🃏'],
-  19: ['#7cf0a8', '#0b4d2c', '💣'],
-  20: ['#ff8aa0', '#5c0a1e', '🎲'],
-  21: ['#c3a8ff', '#2b1460', '⚔️'],
-  22: ['#ffe08a', '#6b3b00', '👑'],
-  23: ['#ffb199', '#5e1033', '♦️'],
-};
+// Muqovalar sprite’lardan olinadi: 0–15 covers.png (4×4), 16–23 covers2.webp (4×2, Gemini bilan yaratilgan).
 function cover(id, cls = '') {
-  const v = vectorArt[id];
-  if (v)
-    return (
-      '<span class="poster vec ' +
-      cls +
-      '" aria-hidden="true" style="--a:' +
-      v[0] +
-      ';--b:' +
-      v[1] +
-      '"><b>' +
-      v[2] +
-      '</b></span>'
-    );
+  const second = id >= 16,
+    k = second ? id - 16 : id;
+  const y = second ? Math.floor(k / 4) * 100 : (Math.floor(k / 4) * 100) / 3;
   return (
     '<span class="poster ' +
+    (second ? 'p2 ' : '') +
     cls +
     '" aria-hidden="true"><span style="background-position:' +
-    ((id % 4) * 100) / 3 +
+    ((k % 4) * 100) / 3 +
     '% ' +
-    (Math.floor(id / 4) * 100) / 3 +
+    y +
     '%"></span></span>'
   );
 }
