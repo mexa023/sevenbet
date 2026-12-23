@@ -44,6 +44,10 @@ function kit(g) {
     cards: (list, hidden = false) =>
       hidden ? '<div class="poker">' + list.map(() => '<span class="pc back"></span>').join('') + '</div>' : hand(list),
     finish: (points, text) => finish(g, points, text),
+    // Koeffitsiyent bo‘yicha yakun: x1 = garov qaytadi (25 ochko).
+    finishX: (mult, text) => finish(g, mult * 25, text),
+    row: (html) => '<div class="ctlRow">' + html + '</div>',
+    x: (m) => 'x' + (Math.round(m * 100) / 100).toString(),
     later: (delay, fn) => later(g, delay, fn),
     draw: () => draw(g),
   };
@@ -140,14 +144,15 @@ function launch() {
 function finish(g, points, t) {
   if (!valid(g)) return;
   g.ended = true;
-  g.pts = Math.max(0, Math.round(points));
+  const exact = Math.max(0, points);
+  g.pts = Math.round(exact);
   g.end = t;
   g.locked = false;
   scores.points += g.pts;
   scores.rounds++;
   scores.records[g.id] = Math.max(scores.records[g.id] || 0, g.pts);
   g.stake = session.stakeNow || 0;
-  g.win = payout(g.pts, g.stake);
+  g.win = payout(exact, g.stake);
   acct.funds += g.win;
   scores.recent.unshift({ id: g.id, points: g.pts, text: t, win: g.win });
   scores.recent = scores.recent.slice(0, 20);

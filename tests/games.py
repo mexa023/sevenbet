@@ -69,17 +69,19 @@ with sync_playwright() as pw:
   print(i,p.inner_text('.reward'),flush=True)
   click('play');p.evaluate('back()');assert p.locator('[data-act="play"]').count()==1
  # Yangi o'yinlar (16–23): har biri yakunlanadi, garov yechiladi va natija ko'rsatiladi
- finish_moves={16:'move(0)',17:'move(0)',18:'move(2)',19:'move(25)',20:'move(0)',21:'move(0)',22:'move(0)',23:'move(0)'}
+ finish_moves={16:'move(2)',17:'move(12)|move(0)',18:'move(0)|move(6)',19:'move(30)|move(31)',20:'move(0)',21:'move(5)|if(gameState&&!gameState.ended)move(7)',22:'move(9)',23:'move(4)|move(7)'}
  for gid,mv in finish_moves.items():
   p.evaluate(f"acct.funds=100000;pref.stake=3000;gameState=null;nav('media',{gid},true)")
   click('play');assert p.evaluate("acct.funds===97000")
-  p.evaluate(mv);p.wait_for_selector('.reward',timeout=3000)
+  for step in mv.split('|'):
+   p.evaluate(step);p.wait_for_timeout(1300 if gid==17 else 50)
+  p.wait_for_selector('.reward',timeout=3000)
   print(gid,p.inner_text('.reward').split('\n')[0],flush=True)
   if gid==16:grab('coin')
  p.evaluate("acct.funds=100000;gameState=null;nav('media',19,true)");click('play')
- p.evaluate("const m=gameState.mines;const safe=[...Array(25).keys()].find(i=>!m.includes(i));move(safe)")
+ p.evaluate("move(30)");p.evaluate("const m=gameState.mines;const safe=[...Array(25).keys()].find(i=>!m.includes(i));move(safe)")
  assert p.evaluate("gameState.opened.length===1&&gameState.mult>1")
- p.evaluate("move(25)");assert p.evaluate("gameState.ended&&gameState.pts>25")
+ p.evaluate("move(31)");assert p.evaluate("gameState.ended&&gameState.pts>25")
  assert p.evaluate('scores.rounds')==25
  p.reload();p.wait_for_selector('main')
  assert p.evaluate('scores.rounds===25 && db.media.includes(0)')

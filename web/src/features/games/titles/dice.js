@@ -1,9 +1,9 @@
-// Kubik dueli: siz va diler ikkitadan kubik tashlaydi. Yutish ×1.96, durrang garovni qaytaradi.
+// Kubik dueli: qizil kubiklar — sizniki, qora — raqibniki. Ko‘p ochko yutadi (×1.96), durangda garov qaytadi.
 const faces = ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
 const sum = (a) => a.reduce((x, y) => x + y, 0);
-const row = (t, list, rolling) =>
+const row = (t, list, rolling, cls) =>
   '<div class="diceRow"><small>' + t + '</small><div>' +
-  (list.length ? list : [1, 1]).map((d) => '<span class="die' + (rolling ? ' roll' : '') + '">' + faces[d - 1] + '</span>').join('') +
+  (list.length ? list : [6, 6]).map((d) => '<span class="die ' + cls + (rolling ? ' roll' : '') + '">' + faces[d - 1] + '</span>').join('') +
   '</div></div>';
 
 export default {
@@ -13,9 +13,9 @@ export default {
   },
   view(g, k) {
     return {
-      info: g.you.length ? 'Siz ' + sum(g.you) + ' · Diler ' + sum(g.house) : 'Kubiklarni tashlang',
-      board: row('Diler', g.house, g.rolling) + row('Siz', g.you, g.rolling),
-      controls: k.button(0, 'Tashlash'),
+      info: g.you.length ? 'Siz ' + sum(g.you) + ' · Raqib ' + sum(g.house) : 'Kubiklarni tashlang',
+      board: row('Raqib', g.house, g.rolling, 'black') + row('Siz', g.you, g.rolling, 'red'),
+      controls: k.button(0, 'Tashlash', 'go'),
     };
   },
   move(g, n, k) {
@@ -28,7 +28,7 @@ export default {
       g.rolling = false;
       const a = sum(g.you),
         b = sum(g.house);
-      k.finish(a > b ? 49 : a === b ? 25 : 0, 'Siz ' + a + ' · Diler ' + b);
+      k.finishX(a > b ? 1.96 : a === b ? 1 : 0, 'Siz ' + a + ' · Raqib ' + b);
     });
   },
 };

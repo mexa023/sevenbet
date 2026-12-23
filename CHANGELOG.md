@@ -2,6 +2,20 @@
 
 Versiya — `package.json` dagi `version`, yig‘ilish — Android `versionCode`.
 
+## 1.8 · yig‘ilish 17 — O‘yin tartiblari
+
+Spinbetter’dagi mos o‘yinlarning qoidalari (DEMO bor joyda demo o‘yin, qolganlarida faqat “O‘yin qoidalari” oynasi) o‘rganildi va o‘z o‘yinlarimizning tartibi shunga moslandi. Rasm va bezak o‘zimizniki.
+
+- Oltin tanga: tomonni tanlash → Tashlash; Oddiy va Ikki barobar (davom etish yoki olish) rejimlari.
+- Uch stakan: 1 shar ×2.91 yoki 2 shar ×1.45 → Aralashtirish → stakan tanlash.
+- Yuqori-past: to‘rt kartadan birini tanlash, Yuqori/Past tugmalarida ehtimolga qarab koeffitsiyent, istalgan payt olish.
+- Mina maydoni: 2–24 mina tanlash, O‘yinni boshlash, joriy va keyingi koeffitsiyent, Yutuqni olish.
+- Kubik dueli: qizil (siz) va qora (raqib) kubiklar.
+- Karta jangi: G‘alaba ×2 va/yoki Durrang ×12; tenglikda Urush ×3 yoki Taslim ×0.5.
+- Toj va langar: bir necha belgi, garov teng bo‘linadi.
+- Andar Bahar: 1-raund Joker tusi ×3.7 (olish yoki davom etish), 2-raund Andar ×2 / Bahar ×2.1.
+- Dvigatel yutuqni aniq koeffitsiyent bo‘yicha hisoblaydi (`kit.finishX`).
+
 ## 1.7 · yig‘ilish 16 — O‘yin dizayni
 
 - Yangi 8 o‘yinning muqovalari Gemini bilan matnli tavsif asosida yaratildi (`media/covers2.webp`, 4×2 sprite). Spinbetter rasmlari namuna sifatida ishlatilmadi.

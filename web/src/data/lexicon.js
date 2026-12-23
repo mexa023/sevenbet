@@ -725,14 +725,14 @@ Kubik dueli|Dice duel|Дуэль костей
 Karta jangi|Card war|Карточная война
 Toj va langar|Crown and anchor|Корона и якорь
 Andar Bahar|Andar Bahar|Андар Бахар
-Tanga qaysi tomoni bilan tushishini tanlang: Toj yoki Raqam. To‘g‘ri tanlov garovni 1.96 barobar qaytaradi.|Choose which side the coin lands on: Crown or Number. A correct pick returns 1.96× the bet.|Выберите, какой стороной упадёт монета: Корона или Число. Верный выбор возвращает ставку ×1.96.
-Shar uchta stakandan biri ostida. Stakanni tanlang: shar topilsa garov 2.88 barobar qaytadi.|The ball is under one of three cups. Pick a cup: find the ball to get 2.88× the bet.|Шарик под одним из трёх стаканов. Выберите стакан: если шарик найден, ставка возвращается ×2.88.
-Keyingi karta yuqorimi yoki pastmi? Har to‘g‘ri taxmin koeffitsiyentni oshiradi. Istalgan payt yutuqni oling.|Will the next card be higher or lower? Each correct guess raises the multiplier. Cash out at any time.|Следующая карта выше или ниже? Каждый верный ответ повышает коэффициент. Забирайте выигрыш в любой момент.
-Maydonda 3 ta mina yashiringan. Olmoslarni oching va istalgan payt yutuqni oling. Mina chiqsa garov yutqaziladi.|3 mines are hidden on the field. Open diamonds and cash out at any time. Hitting a mine loses the bet.|На поле спрятаны 3 мины. Открывайте алмазы и забирайте выигрыш в любой момент. Мина — ставка проиграна.
-Siz va diler ikkitadan kubik tashlaysiz. Yig‘indisi katta bo‘lgan yutadi, durrangda garov qaytadi.|You and the dealer roll two dice each. The higher total wins; a tie returns the bet.|Вы и дилер бросаете по две кости. Побеждает большая сумма, при ничьей ставка возвращается.
-Siz va dilerga bittadan karta beriladi. Kim yutishini tanlang: Siz yoki Diler 1.96, Durrang 8 barobar.|You and the dealer get one card each. Pick the winner: You or Dealer pays 1.96×, Tie pays 8×.|Вам и дилеру даётся по одной карте. Выберите победителя: Вы или Дилер ×1.96, Ничья ×8.
-Belgini tanlang. U bitta, ikkita yoki uchta kubikda chiqsa garov 2, 3 yoki 4 barobar qaytadi.|Pick a symbol. If it shows on one, two or three dice, the bet returns 2×, 3× or 4×.|Выберите символ. Если он выпадет на одной, двух или трёх костях, ставка вернётся ×2, ×3 или ×4.
-Joker bilan bir xil qiymatli karta qaysi tomonga birinchi tushishini toping: Andar yoki Bahar.|Guess which side the first card matching the joker lands on: Andar or Bahar.|Угадайте, на какую сторону первой упадёт карта того же достоинства, что и джокер: Андар или Бахар.
+Tomonni tanlang — Toj yoki Raqam — va “Tashlash”ni bosing. To‘g‘ri tanlov 1.96 barobar. “Ikki barobar” rejimida yutgandan keyin davom etish yoki yutuqni olish mumkin.|Pick a side — Crown or Number — and press “Flip”. A correct pick pays 1.96×. In “Double up” mode, after a win you can continue or take the win.|Выберите сторону — Корона или Число — и нажмите «Бросить». Верный выбор ×1.96. В режиме «Удвоение» после выигрыша можно продолжить или забрать выигрыш.
+Sharlar sonini tanlang: 1 shar — 2.91, 2 shar — 1.45 barobar. Stakanlar aralashtiriladi, keyin shar qaysi stakan ostida ekanini toping.|Choose the number of balls: 1 ball pays 2.91×, 2 balls pay 1.45×. The cups are shuffled, then find the ball.|Выберите число шариков: 1 шарик ×2.91, 2 шарика ×1.45. Стаканы перемешиваются, затем найдите шарик.
+To‘rt kartadan birini tanlang va keyingi karta yuqori yoki past bo‘lishini toping. Koeffitsiyent tugmada ko‘rsatiladi. Yutuqni istalgan payt oling, xato qilsangiz yutuq kuyadi.|Pick one of four cards and guess whether the next card is higher or lower. The multiplier is shown on the button. Take the win at any time; a wrong guess loses it.|Выберите одну из четырёх карт и угадайте, будет ли следующая выше или ниже. Коэффициент показан на кнопке. Забирайте выигрыш в любой момент; ошибка сжигает его.
+Minalar sonini 2 dan 24 gacha tanlang va o‘yinni boshlang. Kristallarni oching: minalar ko‘p bo‘lsa koeffitsiyent tez o‘sadi. Mina chiqsa garov yutqaziladi.|Choose 2 to 24 mines and start. Open crystals: more mines make the multiplier grow faster. Hitting a mine loses the bet.|Выберите от 2 до 24 мин и начните. Открывайте кристаллы: чем больше мин, тем быстрее растёт коэффициент. Мина — ставка проиграна.
+Qizil kubiklar sizniki, qora kubiklar raqibniki. Yig‘indisi katta bo‘lgan yutadi (1.96 barobar), durangda garov qaytadi.|Red dice are yours, black dice are the opponent's. The higher total wins (1.96×); a tie returns the bet.|Красные кости ваши, чёрные — соперника. Побеждает большая сумма (×1.96), при ничьей ставка возвращается.
+G‘alaba va/yoki Durrangga garov tiking. G‘alaba 2 barobar. Kartalar teng chiqsa Urush (yutsangiz 3 barobar) yoki Taslim (0.5) tanlanadi. Durrang 12 barobar.|Bet on Win and/or Tie. Win pays 2×. On a tie choose War (3× if you win) or Surrender (0.5×). Tie pays 12×.|Ставьте на Победу и/или Ничью. Победа ×2. При равенстве выберите Войну (×3 при победе) или Сдаться (×0.5). Ничья ×12.
+Bir yoki bir nechta belgini tanlang, garov ular orasida teng bo‘linadi. Belgi bitta, ikkita yoki uchta kubikda chiqsa 2, 3 yoki 4 barobar qaytadi.|Pick one or more symbols; the bet is split equally. A symbol on one, two or three dice returns 2×, 3× or 4×.|Выберите один или несколько символов, ставка делится поровну. Символ на одной, двух или трёх костях возвращает ×2, ×3 или ×4.
+1-raundda Joker tusini toping (3.7 barobar) yoki o‘tkazib yuboring. 2-raundda Joker bilan bir xil qiymatli karta Andar (2) yoki Bahar (2.1) tomoniga birinchi tushishini toping.|In round 1 guess the joker's suit (3.7×) or skip. In round 2 guess whether the first card matching the joker lands on Andar (2×) or Bahar (2.1×).|В раунде 1 угадайте масть джокера (×3.7) или пропустите. В раунде 2 угадайте, куда первой упадёт карта того же достоинства: Андар (×2) или Бахар (×2.1).
 Toj|Crown|Корона
 Raqam|Number|Число
 Tomonni tanlang|Choose a side|Выберите сторону
@@ -771,7 +771,41 @@ TABRIKLAYMIZ!|CONGRATULATIONS!|ПОЗДРАВЛЯЕМ!
 GAROV QAYTDI|BET RETURNED|СТАВКА ВОЗВРАЩЕНА
 YANA BIR BOR URINIB KO‘RING!|TRY AGAIN!|ПОПРОБУЙТЕ ЕЩЁ РАЗ!
 OMADSIZLIK|NO LUCK|НЕУДАЧА
-YUTUQ|WIN|ВЫИГРЫШ`
+YUTUQ|WIN|ВЫИГРЫШ
+Oddiy|Single|Обычный
+Ikki barobar|Double up|Удвоение
+Davom etish|Continue|Продолжить
+Yutuqni olish|Take win|Забрать выигрыш
+Yutdingiz! Davom etasizmi?|You won! Continue?|Вы выиграли! Продолжить?
+O‘zingiz tanlang! Tojmi yoki Raqammi?|Your pick! Crown or Number?|Ваш выбор! Корона или Число?
+1 shar|1 ball|1 шарик
+2 shar|2 balls|2 шарика
+Aralashtirish|Shuffle|Перемешать
+Sharlar sonini tanlang|Choose the number of balls|Выберите число шариков
+Aralashtirilmoqda…|Shuffling…|Перемешиваем…
+Kartalardan birini tanlang|Pick one of the cards|Выберите одну из карт
+Keyingi kartani toping!|Guess the next card!|Угадайте следующую карту!
+Minalar sonini tanlang|Choose the number of mines|Выберите число мин
+O‘yinni boshlash|Start game|Начать игру
+Kristallar|Crystals|Кристаллы
+Keyingisi|Next|Следующий
+Hamma kristallar topildi|All crystals found|Все кристаллы найдены
+Raqib|Opponent|Соперник
+Teng! Kurashasizmi yoki taslim bo‘lasizmi?|Tie! Go to war or surrender?|Ничья! Война или сдаться?
+Urush|War|Война
+Taslim|Surrender|Сдаться
+G‘alaba va/yoki Durrangga garov tiking|Bet on Win and/or Tie|Ставьте на Победу и/или Ничью
+G‘alaba|Win|Победа
+Tarqatish|Deal|Раздать
+Siz yutdingiz|You win|Вы выиграли
+Taslim bo‘ldingiz|You surrendered|Вы сдались
+Urushda yutdingiz|You won the war|Вы выиграли войну
+Urushda yutqazdingiz|You lost the war|Вы проиграли войну
+O‘tkazib yuborish|Skip|Пропустить
+1-raund: Joker tusini toping|Round 1: guess the joker's suit|Раунд 1: угадайте масть джокера
+Tus topildi! Olasizmi yoki davom etasizmi?|Suit guessed! Take the win or continue?|Масть угадана! Забрать или продолжить?
+2-raund: Andar yoki Bahar?|Round 2: Andar or Bahar?|Раунд 2: Андар или Бахар?
+Joker tusi topildi|Joker suit guessed|Масть джокера угадана`
   .split('\n')
   .map((v) => v.split('|'));
 
@@ -821,5 +855,7 @@ export const patterns = [
   [/^(\d+) ta mos keldi$/, '$1 matched', 'Совпадений: $1'],
   [/^Shar (\d)-stakanda$/, 'The ball was under cup $1', 'Шарик был под стаканом $1'],
   [/^Oldingi: (.+)$/, 'Previous: $1', 'Предыдущая: $1'],
+  [/^(\d+) ta belgi tanlandi$/, '$1 symbols selected', 'Выбрано символов: $1'],
+  [/^Siz (\d+) · Raqib (\d+)$/, 'You $1 · Opponent $2', 'Вы $1 · Соперник $2'],
   [/^Kun ekspressi № (\d+)$/, 'Accumulator of the day № $1', 'Экспресс дня № $1'],
 ];

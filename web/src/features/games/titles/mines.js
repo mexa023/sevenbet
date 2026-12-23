@@ -1,37 +1,62 @@
-// Mina maydoni: 5×5 maydonda 3 ta mina. Har ochilgan olmos koeffitsiyentni oshiradi, istalgan payt olish mumkin.
-const SIZE = 25,
-  MINES = 3;
+// Mina maydoni: minalar sonini (2–24) tanlang, “O‘yinni boshlash”, kristallarni oching, istalgan payt “Yutuqni olish”.
+// round: 0–24 katak · 26 kamroq mina · 27 ko‘proq mina · 30 boshlash · 31 olish
+const SIZE = 25;
+const nextMult = (g) => {
+  const left = SIZE - g.opened.length;
+  return g.mult * (left / (left - g.mineCount)) * 0.97;
+};
 
 export default {
-  init(g, k) {
-    g.mines = k.shuffle(k.seq(SIZE)).slice(0, MINES);
+  init(g) {
+    g.mineCount = 3;
+    g.started = false;
     g.opened = [];
     g.mult = 1;
   },
   view(g, k) {
-    return {
-      info: 'Olmoslar · ' + g.opened.length + ' · x' + g.mult.toFixed(2),
-      board: k.grid(SIZE, 5, (i) =>
-        k.button(
-          i,
-          g.opened.includes(i) ? '💎' : g.ended && g.mines.includes(i) ? '💣' : '',
-          'tile ' + (g.opened.includes(i) ? 'lit' : g.hit === i ? 'hit' : ''),
-        ),
+    const board = k.grid(SIZE, 5, (i) =>
+      k.button(
+        i,
+        g.opened.includes(i) ? '💎' : g.ended && g.mines.includes(i) ? '💣' : '',
+        'tile ' + (g.opened.includes(i) ? 'lit' : g.hit === i ? 'hit' : ''),
       ),
-      controls: k.button(SIZE, 'Olish · x' + g.mult.toFixed(2)),
+    );
+    if (!g.started)
+      return {
+        info: 'Minalar sonini tanlang',
+        board,
+        controls:
+          k.row(k.button(26, '−') + k.button(28, '💣 ' + g.mineCount + ' ta mina', 'sel') + k.button(27, '+')) +
+          k.row(k.button(30, 'O‘yinni boshlash', 'go')),
+      };
+    return {
+      info: 'Kristallar · ' + g.opened.length + ' / ' + (SIZE - g.mineCount) + ' · ' + k.x(g.mult),
+      board,
+      controls: k.row(
+        k.button(31, 'Yutuqni olish<small>' + k.x(g.mult) + '</small>', 'go') +
+          k.button(29, 'Keyingisi<small>' + k.x(nextMult(g)) + '</small>', 'off'),
+      ),
     };
   },
   move(g, n, k) {
-    if (n === SIZE) return k.finish(Math.round(25 * g.mult), 'Olindi · x' + g.mult.toFixed(2));
-    if (g.opened.includes(n)) return;
+    if (!g.started) {
+      if (n === 26) g.mineCount = Math.max(2, g.mineCount - 1);
+      if (n === 27) g.mineCount = Math.min(24, g.mineCount + 1);
+      if (n === 30) {
+        g.mines = k.shuffle(k.seq(SIZE)).slice(0, g.mineCount);
+        g.started = true;
+      }
+      return k.draw();
+    }
+    if (n === 31) return k.finishX(g.mult, 'Olindi · ' + k.x(g.mult));
+    if (n >= SIZE || g.opened.includes(n)) return;
     if (g.mines.includes(n)) {
       g.hit = n;
       return k.finish(0, 'Mina!');
     }
-    const left = SIZE - g.opened.length;
+    g.mult = nextMult(g);
     g.opened.push(n);
-    g.mult *= (left / (left - MINES)) * 0.97;
-    if (g.opened.length === SIZE - MINES) return k.finish(Math.round(25 * g.mult), 'Hamma olmoslar topildi');
+    if (g.opened.length === SIZE - g.mineCount) return k.finishX(g.mult, 'Hamma kristallar topildi');
     k.draw();
   },
 };
