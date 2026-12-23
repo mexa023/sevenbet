@@ -1,0 +1,1747 @@
+#app {
+  position: relative;
+}
+.muted {
+  color: var(--secondary);
+}
+.bar {
+  padding: 0 12px;
+  gap: 16px;
+}
+.bar > button {
+  min-width: 32px;
+}
+.bar .ttl {
+  left: 20%;
+  width: 60%;
+}
+.bar .ttl small {
+  font-size: 12px;
+  margin-top: 1px;
+}
+.tabs button {
+  font-size: 10px;
+}
+.logo {
+  min-width: 88px;
+  text-align: center;
+  line-height: 18px;
+}
+.splash .logo {
+  line-height: 1;
+}
+.splash section {
+  transform: translateY(-15px);
+}
+.splash .balls {
+  margin-top: 39px;
+}
+.sports i {
+  font-size: 25px;
+}
+.line {
+  line-height: 24px;
+}
+.promos {
+  margin: 12px 0 6px;
+}
+.promos button {
+  min-height: 128px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-direction: column;
+}
+.promos .art {
+  flex-shrink: 0;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  min-height: 200px;
+}
+.card .teams {
+  min-height: 60px;
+  padding: 10px 3px;
+}
+.card .timer {
+  min-height: 34px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.card .timer .sub {
+  width: 100%;
+}
+.league {
+  gap: 10px;
+  min-height: 28px;
+}
+.league .disc {
+  width: 28px;
+  height: 28px;
+}
+.league .disc i {
+  font-size: 20px;
+}
+.league > .sp {
+  line-height: 14px;
+}
+.market {
+  margin-bottom: 7px;
+}
+.card .market {
+  margin-top: 0;
+}
+.side {
+  gap: 8px;
+}
+.score {
+  min-width: 65px;
+}
+.odds button b {
+  font-size: var(--sz2);
+  color: var(--price);
+}
+.odds button.sel b {
+  color: white;
+}
+.odds button .sub {
+  font-size: var(--sz1);
+}
+.vertical .odds {
+  flex-direction: column;
+  align-items: stretch;
+}
+.vertical .odds button {
+  flex: auto;
+  width: 100%;
+}
+.group > button {
+  font-size: var(--sz0);
+}
+.group > button i:first-of-type {
+  font-size: 18px;
+  color: var(--secondary);
+  opacity: 0.55;
+  margin-right: 8px;
+}
+.profileBar > button.sp {
+  font-weight: 500;
+  text-align: left;
+  color: var(--ink);
+  gap: 8px;
+  padding-left: 2px;
+}
+.profileBar > button.sp i {
+  font-size: 36px;
+  color: var(--secondary);
+  opacity: 0.65;
+}
+.profileBar small {
+  margin-top: 2px;
+  color: var(--active);
+}
+.alert {
+  position: relative;
+}
+.alert:after,
+.warn,
+.caution {
+  display: inline-grid;
+  place-items: center;
+  font-size: 11px;
+  color: white;
+  background: var(--live);
+  border-radius: 50%;
+  width: 14px;
+  height: 14px;
+}
+.caution {
+  background: #ffad00;
+}
+.alert:after {
+  content: '!';
+  position: absolute;
+  bottom: 4px;
+  right: 0;
+}
+.money {
+  padding: 8px 16px 0;
+  display: flex;
+  gap: 8px;
+}
+.money button {
+  background: var(--canvas);
+  border-radius: 10px;
+  color: var(--secondary);
+  padding: 0 8px;
+  height: 36px;
+  flex: 1;
+}
+.money button i:first-child {
+  color: var(--active);
+}
+.money button b {
+  color: var(--ink);
+  font-weight: 500;
+  border-left: 1px solid var(--divider);
+  padding-left: 8px;
+}
+.money .pay,
+.histHead .pay {
+  background: var(--funds);
+  color: white;
+  flex: none;
+  font-weight: 500;
+  height: 36px;
+  min-width: 38%;
+  justify-content: center;
+  padding: 0 12px;
+}
+.money .pay i:first-child {
+  color: white;
+}
+.money .pay i {
+  font-size: 20px;
+}
+.menuItems {
+  padding: 8px 12px;
+}
+.menuItems .item,
+.couponList .item {
+  min-height: 64px;
+}
+.menuItems .item {
+  position: relative;
+  overflow: hidden;
+}
+.deco {
+  width: 66px;
+  transform: rotate(-18deg);
+  opacity: 0.66;
+  text-align: center;
+}
+.deco i {
+  font-size: 52px;
+  position: absolute;
+  top: -28px;
+  right: 8px;
+}
+.menuItems .protect .item,
+.menuItems .offer .item,
+.menuItems .aqua .item {
+  background: var(--active);
+  color: white;
+  height: 64px;
+}
+.menuItems .protect .disc,
+.couponList button:first-child .disc {
+  background: white;
+}
+.menuItems .offer .item {
+  background: linear-gradient(108deg, #fa7800, #ffb521);
+}
+.menuItems .offer .disc {
+  background: white;
+  color: #f87800;
+}
+.menuItems .aqua .item {
+  background: linear-gradient(110deg, #55c8d1, #39bac4);
+}
+.menuItems .aqua small,
+.menuItems .protect small,
+.menuItems .offer small {
+  color: #fffe;
+}
+.menuItems .protect small,
+.menuItems .offer small {
+  max-width: 190px;
+}
+.gameMenu {
+  background: var(--surface);
+  border-radius: 16px;
+  padding-bottom: 4px;
+}
+.gameMenu .promos {
+  margin: 0;
+  gap: 8px;
+}
+.settings {
+  padding: 0 12px 24px;
+}
+.caption,
+.sportLabel {
+  font-size: 14px;
+  line-height: 19px;
+  color: var(--secondary);
+  font-weight: 500;
+  padding: 26px 16px 8px;
+}
+.sheet {
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--surface);
+}
+.settings > .sheet:first-child {
+  margin-top: 16px;
+}
+.sheet .item,
+.field {
+  background: var(--surface);
+  border-radius: 0;
+  min-height: 60px;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 20px;
+  color: var(--ink);
+  position: relative;
+  padding: 10px 12px;
+}
+.sheet .item + .item:before,
+.field + .field:before {
+  content: '';
+  position: absolute;
+  left: 64px;
+  right: 0;
+  top: 0;
+  height: 1px;
+  background: var(--divider);
+}
+.sheet .item small,
+.field small {
+  line-height: 15px;
+  margin-top: 3px;
+}
+.field {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  text-align: left;
+  width: 100%;
+  padding: 8px 12px 8px 16px;
+}
+.field + .field:before {
+  left: 16px;
+}
+.fieldEnd {
+  color: var(--secondary);
+  font-size: 14px;
+}
+.fieldEnd i {
+  font-size: 22px;
+}
+.field:has(small) {
+  min-height: 64px;
+}
+.field .switch,
+.field .switch:after {
+  display: block;
+}
+.switch {
+  width: 52px;
+  background: transparent;
+  border: 2px solid var(--secondary);
+  opacity: 0.62;
+  height: 32px;
+  padding: 6px;
+}
+.switch:after {
+  width: 16px;
+  height: 16px;
+  background: var(--secondary);
+}
+.switch.on {
+  opacity: 1;
+  border-color: var(--active);
+  padding: 2px;
+}
+.switch.on:after {
+  width: 24px;
+  height: 24px;
+  background: var(--surface);
+}
+.note {
+  font-size: 12px;
+  line-height: 15px;
+  color: var(--secondary);
+  margin: 10px 16px;
+}
+.modes {
+  padding: 16px 0 20px;
+  display: flex;
+}
+.modes button {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  width: 50%;
+  font-size: 12px;
+  font-weight: 500;
+}
+.sample {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3px;
+  padding: 7px;
+  background: #eaf3f2;
+  width: 78px;
+  height: 65px;
+  border-radius: 10px;
+}
+.sample u {
+  border-radius: 6px;
+  background: #fff;
+}
+.sample u:last-child {
+  grid-column: 1/4;
+  height: 28px;
+}
+.modes button + button .sample {
+  background: #282728;
+}
+.modes button + button u {
+  background: #323134;
+}
+.formatGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 12px;
+}
+.formatGrid button {
+  height: 60px;
+  border-radius: 16px;
+  background: var(--surface);
+  padding: 0 14px;
+  text-align: left;
+  font-size: 16px;
+}
+.formatGrid small {
+  margin: 0 0 2px;
+}
+.widgetPreview {
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+.widgetPreview > div {
+  border-radius: 16px;
+  background: var(--canvas);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  width: 180px;
+  padding: 8px;
+  box-shadow: 0 1px 5px #0002;
+}
+.widgetPreview b {
+  grid-column: 1/3;
+  font-size: 10px;
+}
+.widgetPreview button {
+  display: grid;
+  place-items: center;
+  background: var(--surface);
+  border-radius: 8px;
+  font-size: 10px;
+  padding: 2px;
+}
+.widgetPreview i {
+  color: var(--active);
+  font-size: 18px;
+}
+.dock {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 20px 20px 0 0;
+  background: var(--surface);
+  box-shadow: 0 -4px 12px #0001;
+  z-index: 3;
+}
+.dock button {
+  flex: 1;
+  min-width: 0;
+  padding: 0 4px;
+  height: 40px;
+  font-size: 16px;
+}
+.inactive {
+  background: var(--disabled);
+  color: var(--secondary);
+  opacity: 0.58;
+}
+main:has(.dock) {
+  padding-bottom: 74px;
+}
+.shade {
+  position: absolute;
+  inset: 0;
+  background: #0006;
+  z-index: 4;
+  display: flex;
+  align-items: end;
+}
+.drawer {
+  background: var(--surface);
+  width: 100%;
+  padding: 8px 16px 20px;
+  border-radius: 20px 20px 0 0;
+  max-height: 68%;
+  overflow: auto;
+}
+.drawer h2 {
+  text-align: center;
+  font-size: 20px;
+  margin: 10px 0 24px;
+}
+.handle {
+  border-radius: 6px;
+  background: var(--counter);
+  width: 36px;
+  height: 4px;
+  margin: auto;
+}
+.drawer .searchBox {
+  margin: 0 16px 16px;
+}
+.drawer .field {
+  min-height: 60px;
+}
+.drawer .field:before {
+  left: 0;
+}
+.amountEdit {
+  height: 48px;
+  padding: 12px;
+  width: 100%;
+  margin-bottom: 12px;
+  background: var(--canvas);
+  border-radius: 12px;
+}
+.marketBox {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 72px;
+  background: var(--surface);
+  border-radius: 20px;
+  padding: 12px;
+  box-shadow: 0 0 22px #0004;
+  max-height: 55%;
+  overflow: auto;
+}
+.marketBox .seg {
+  margin: 0;
+  background: var(--counter);
+  height: 40px;
+}
+.marketBox .seg .selected {
+  background: var(--surface);
+  color: var(--ink);
+}
+.marketBox .row {
+  margin: 8px 0;
+}
+.marketBox .chip {
+  background: var(--canvas);
+  justify-content: center;
+}
+.marketBox b {
+  font-size: 18px;
+}
+.marketBox label {
+  display: block;
+  color: var(--secondary);
+  font-weight: 500;
+}
+.marketBox input {
+  width: 100%;
+  accent-color: var(--active);
+  height: 30px;
+}
+.swatch span {
+  display: block;
+  border-radius: 18px;
+  min-height: 32px;
+  text-align: right;
+  color: var(--active);
+}
+[data-view='fav'] .empty {
+  padding: 32px 24px 16px;
+}
+[data-view='fav'] .empty > i {
+  width: 56px;
+  height: 56px;
+  background: #a3b6b4;
+  margin-bottom: 16px;
+}
+[data-mode='dark'][data-view='fav'] .empty > i {
+  background: #6b666b;
+}
+[data-view='fav'] .empty b {
+  font-weight: 500;
+}
+[data-view='fav'] .empty small {
+  font-size: 16px;
+  line-height: 20px;
+  margin-top: 8px;
+}
+[data-view='fav'] .line + .stack {
+  padding-top: 0;
+}
+.couponTitle {
+  text-align: center;
+  padding: 18px 10px 0;
+  line-height: 18px;
+}
+.couponTitle div {
+  color: var(--secondary);
+  margin-top: 4px;
+}
+.couponList button:first-child .disc {
+  background: var(--funds);
+  color: white;
+}
+.histHead {
+  padding: 0 12px 12px;
+}
+.histHead strong {
+  font-size: 32px;
+  color: var(--ink);
+  font-weight: 500;
+}
+.histHead .row + .row {
+  margin-top: 10px;
+}
+.histHead .row + .row button {
+  border-radius: 10px;
+  background: var(--canvas);
+  height: 36px;
+  font-weight: 500;
+}
+.histHead .row + .row i {
+  color: var(--active);
+  margin-right: 5px;
+}
+.record {
+  text-align: left;
+  color: var(--secondary);
+  line-height: 19px;
+  font-size: 12px;
+  padding: 10px 12px;
+}
+.record hr {
+  border: none;
+  border-top: 1px solid var(--divider);
+}
+.record b {
+  float: right;
+  color: var(--ink);
+}
+.historyList > .item .disc {
+  display: none;
+}
+.searchBox {
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  display: flex;
+  background: var(--search);
+  color: var(--secondary);
+  border-radius: 22px;
+  align-items: center;
+  padding: 0 12px;
+  gap: 8px;
+}
+.searchBox i {
+  font-size: 20px;
+}
+.searchBox input {
+  background: none;
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  color: var(--ink);
+  border: 0;
+  font-size: 16px;
+  outline: 0;
+  padding: 0;
+}
+.searchBox input::placeholder {
+  color: var(--secondary);
+}
+.periods {
+  padding: 8px 16px;
+}
+.periods .chip {
+  padding: 0 16px;
+}
+header .periods .chip:not(.on) {
+  background: var(--canvas);
+  color: var(--ink);
+}
+.suggest {
+  display: flex;
+  gap: 16px 8px;
+  flex-wrap: wrap;
+  padding: 8px 16px;
+}
+.suggest .chip {
+  padding: 0 16px 0 6px;
+  gap: 5px;
+  max-width: 100%;
+  text-align: left;
+}
+.suggest i {
+  font-size: 20px;
+  color: var(--active);
+}
+.seg {
+  margin: 8px 16px;
+  display: flex;
+  padding: 2px;
+  border-radius: 12px;
+  height: 32px;
+  background: var(--segment);
+}
+.seg button {
+  flex: 1;
+  font-size: 12px;
+  font-weight: 500;
+  border-radius: 10px;
+}
+.seg .selected {
+  background: var(--active);
+  color: white;
+}
+.sportLabel {
+  padding: 18px 12px 8px;
+}
+.sportLabel i {
+  font-size: 22px;
+}
+.countries {
+  display: grid;
+  gap: 6px;
+  padding: 0 12px;
+}
+.country,
+.countryBlock {
+  background: var(--surface);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.country {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 12px;
+  gap: 12px;
+}
+.country button.sp {
+  min-height: 48px;
+  text-align: left;
+  gap: 10px;
+}
+.country .disc {
+  width: 24px;
+  height: 24px;
+}
+.country .disc i {
+  font-size: 16px;
+}
+.flag {
+  font-size: 21px;
+  position: relative;
+}
+.flag sup {
+  position: absolute;
+  background: var(--active);
+  border-radius: 50%;
+  font-size: 10px;
+  color: white;
+  right: -4px;
+  bottom: -4px;
+  width: 15px;
+  height: 15px;
+  text-align: center;
+  line-height: 15px;
+}
+.count {
+  color: var(--secondary);
+  background: var(--counter);
+  padding: 4px 7px;
+  border-radius: 12px;
+}
+.children .country {
+  border-radius: 0;
+  background: var(--expanded);
+  border-top: 1px solid var(--divider);
+}
+.filterList {
+  padding-top: 12px;
+}
+.filterList .country {
+  gap: 24px;
+}
+.filterList .row i {
+  color: var(--secondary);
+}
+.filterList .muted i {
+  font-size: 22px;
+}
+.filterList .country:last-child {
+  margin-bottom: 10px;
+}
+[data-view='event'] header {
+  background: #062236;
+  border: none;
+  color: white;
+}
+[data-view='event'] .ttl {
+  font-size: 17px;
+  white-space: normal;
+  width: 57%;
+  left: 16%;
+  line-height: 20px;
+}
+.hero {
+  padding: 0 8px 18px;
+  background:
+    radial-gradient(ellipse at 50% 138%, #145640 0, transparent 65%),
+    linear-gradient(#062236, #093047 47%, #123d30 48%, #144136);
+}
+[data-mode='light'][data-view='event'] header {
+  background: #0da6c7;
+}
+[data-mode='light'] .hero {
+  background: linear-gradient(#0da6c7, #87c5d3 48%, #488c2e 49%, #226837);
+}
+.hero > div {
+  padding: 4px;
+  height: 204px;
+  background: linear-gradient(#0008, #0003 58%, #011b1ab8);
+  display: flex;
+  flex-direction: column;
+}
+.hero .teams {
+  flex: 1;
+}
+.hero small {
+  color: #ddd;
+  font-size: 10px;
+}
+.duo {
+  display: flex;
+  background: #0008;
+  border-radius: 12px;
+  padding: 2px;
+  height: 34px;
+}
+.duo button {
+  font-size: 12px;
+  font-weight: 500;
+  flex: 1;
+  border-radius: 10px;
+}
+.duo .white {
+  background: white;
+  color: #111;
+}
+.hero + .rail .chip {
+  box-shadow: 0 2px 5px #0002;
+}
+.group {
+  margin: 8px 0;
+  padding: 8px;
+}
+.group > button {
+  height: 28px;
+}
+.group .odds {
+  margin-top: 8px;
+}
+.esport {
+  width: 84px;
+}
+.gameleague .line {
+  padding: 6px 16px 8px;
+  font-size: 12px;
+}
+.liveDot {
+  color: var(--live);
+}
+.shelf {
+  margin: 8px 8px 0;
+  border-radius: 24px;
+  background: linear-gradient(125deg, #7d76fc, #5998fa);
+  padding-bottom: 8px;
+  overflow: hidden;
+}
+.shelf.orange {
+  background: linear-gradient(125deg, #ff7900, #ffb220);
+}
+.shelf .line {
+  color: white;
+  padding: 8px 16px;
+}
+.shelf .game {
+  width: 144px;
+  height: 96px;
+  overflow: hidden;
+}
+.shelf .game .art {
+  height: 96px;
+}
+.shelf .game b {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  color: white;
+  width: 100%;
+  padding: 20px 8px 8px;
+  background: linear-gradient(transparent, #000a);
+  margin: 0;
+}
+.shelf .game small {
+  display: none;
+}
+.rail .game:not(.shelf .game) {
+  min-height: 164px;
+}
+@media (max-width: 365px) {
+  .bar {
+    gap: 9px;
+  }
+  .line {
+    font-size: 18px;
+  }
+  .tabs button {
+    font-size: 10px;
+  }
+  .money .pay {
+    padding: 0 7px;
+  }
+  .teams {
+    gap: 4px;
+  }
+  .side {
+    gap: 4px;
+  }
+  .menuItems .protect small {
+    font-size: 11px;
+  }
+  .field {
+    font-size: 15px;
+  }
+  .bar .ttl {
+    font-size: 18px;
+  }
+}
+.line button,
+.line .tag {
+  line-height: 14px;
+}
+.line .mini {
+  height: 24px;
+  padding: 2px;
+}
+.line {
+  min-height: 48px;
+}
+.promos button {
+  min-height: 0;
+}
+.promos .art {
+  margin-bottom: 8px;
+}
+.promos {
+  margin-bottom: 7px;
+}
+.tabs button.on:after {
+  bottom: 0;
+}
+.bar .logo {
+  width: 88px;
+  font-size: 16px;
+  padding: 0 2px;
+}
+.caption {
+  padding-top: 24px;
+  line-height: 18px;
+}
+.sheet .item:has(small) {
+  min-height: 64px;
+}
+.sheet .item + .item:before {
+  height: 1px;
+}
+.sheet .item {
+  min-height: 60.5px;
+}
+.settings .field {
+  min-height: 48.25px;
+}
+.settings .field:has(small) {
+  min-height: 64.5px;
+}
+.settings .field:has(.switch) {
+  padding: 8px 10px 8px 16px;
+}
+.settings .field:has(.switch) > .sp {
+  padding: 2px 0;
+}
+.settings .field:has(.switch) {
+  padding-block: 8px;
+}
+.settings .caption + .sheet {
+  margin-top: 0;
+}
+.modes button {
+  gap: 9px;
+}
+.bar .ttl {
+  line-height: 24px;
+}
+.modes button:last-child .sample {
+  background: #282728;
+}
+.modes button:last-child .sample u {
+  background: #323134;
+}
+.modes .sample {
+  grid-template-rows: 20px 28px;
+}
+.settings .caption {
+  font-size: 14px;
+}
+.field .fieldEnd {
+  max-width: 51%;
+  overflow-wrap: anywhere;
+}
+.deco {
+  flex: none;
+}
+.onePanel .field {
+  background: var(--canvas);
+  border-radius: 16px;
+  margin: 16px 0;
+}
+.explain {
+  color: var(--secondary);
+  font-size: 16px;
+  line-height: 20px;
+  text-align: center;
+}
+#oneVal {
+  width: 100%;
+  padding: 8px;
+  border-bottom: 1px solid var(--divider);
+  font-size: 16px;
+}
+.quick {
+  margin-top: 12px;
+}
+.quick .chip {
+  background: var(--canvas);
+  justify-content: center;
+  padding: 6px 2px;
+}
+.hero {
+  position: relative;
+  overflow: hidden;
+}
+.arena {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.hero > div {
+  position: relative;
+}
+.hero .side {
+  background: transparent;
+}
+.round {
+  border-radius: 50%;
+  width: 32px;
+  justify-content: center;
+  color: var(--active);
+}
+.round i {
+  font-size: 20px;
+}
+.hero + .rail {
+  background: var(--canvas);
+  position: relative;
+}
+.hero + .rail .chip {
+  padding: 0 16px;
+}
+.hero + .rail .round {
+  padding: 0;
+}
+.hero .teams {
+  padding: 16px 8px 26px;
+}
+.hero > div > .sub {
+  height: 18px;
+}
+.hero:after {
+  content: '';
+  position: absolute;
+  bottom: 7px;
+  left: calc(50% - 45px);
+  width: 90px;
+  height: 2px;
+  background: repeating-linear-gradient(90deg, #fffa 0 8px, transparent 8px 17px);
+}
+[data-view='list'] .bar .ttl {
+  width: calc(100% - 200px);
+  left: calc(50% - 116px);
+}
+[data-view='list'] .bar {
+  gap: 12px;
+}
+[data-view='list'] .bar .ttl {
+  left: calc(50% - 106px);
+  width: 154px;
+  max-width: calc(50% - 22px);
+}
+[data-view='list'] .bar:has(button[data-act='video']) .ttl {
+  left: calc(50% - 109px);
+  width: 144px;
+}
+[data-view='event'] .ttl {
+  font-size: 16px;
+  left: 14%;
+  width: 59%;
+}
+.filterList .country {
+  gap: 24px;
+}
+.filterList .country > .row {
+  gap: 10px;
+}
+.filterList .country > .row > i {
+  font-size: 23px;
+}
+.searchBox i {
+  flex: none;
+}
+.gameleague .line {
+  min-height: 38px;
+}
+.couponTitle {
+  padding-top: 18px;
+}
+.couponList {
+  padding-top: 12px;
+}
+.credit {
+  min-width: 63px;
+}
+.sheet .item > .disc {
+  margin-right: 0;
+}
+.menuItems .item {
+  font-weight: 500;
+}
+.menuItems .offer small,
+.menuItems .protect small {
+  line-height: 14px;
+}
+.menuItems .item .deco {
+  width: 68px;
+}
+.money .pay {
+  width: 41%;
+}
+.menuItems .offer .deco i {
+  font-size: 62px;
+}
+.country .flag {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  line-height: 24px;
+  text-align: center;
+}
+.country .flag sup {
+  right: -5px;
+}
+.marketBox .swatch i {
+  border-radius: 50%;
+  background: var(--surface);
+}
+.marketBox input {
+  width: 100%;
+  margin: 0;
+}
+.marketBox .row {
+  margin: 7px 0;
+}
+.marketBox input[type='range'] {
+  appearance: none;
+  background: transparent;
+}
+.marketBox input::-webkit-slider-runnable-track {
+  background: var(--canvas);
+  border-radius: 4px;
+  height: 4px;
+}
+.marketBox input::-webkit-slider-thumb {
+  appearance: none;
+  background: var(--active);
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  margin-top: -9px;
+}
+.drawer button.primary {
+  margin-bottom: 4px;
+}
+i svg {
+  display: block;
+}
+.balls i svg {
+  display: none;
+}
+.balls i.lit svg {
+  display: block;
+}
+.bar .ttl small {
+  line-height: 14px;
+}
+.bar .ttl:has(small) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.activeTab {
+  color: var(--active);
+}
+@media (max-width: 375px) {
+  [data-view='list'] .bar:has(button[data-act='video']) .ttl {
+    left: 14%;
+    width: 40%;
+    font-size: 17px;
+  }
+  .bar {
+    gap: 10px;
+  }
+  .money .pay {
+    font-size: 13px;
+  }
+  .menuItems .item .deco {
+    width: 42px;
+  }
+  .menuItems .offer small,
+  .menuItems .protect small {
+    line-height: 13px;
+  }
+}
+.money .pay {
+  padding-inline: 6px;
+  white-space: nowrap;
+  gap: 6px;
+}
+.histHead .pay {
+  white-space: nowrap;
+  padding: 0 8px;
+}
+.profileBar {
+  gap: 16px;
+  padding: 0 8px 0 12px;
+}
+.profileBar .sp small {
+  font-weight: 500;
+}
+.profileBar > button.sp {
+  gap: 6px;
+}
+.menuItems .item {
+  padding-block: 9px;
+}
+.menuItems .protect small,
+.menuItems .offer small {
+  max-width: 166px;
+}
+.menuItems .offer .deco i {
+  transform: rotate(36deg);
+}
+.deco:after {
+  content: '';
+  position: absolute;
+  inset: -42px -12px;
+  border: 1px solid #fff8;
+  border-radius: 50%;
+}
+.menuItems .offer .deco:after {
+  border: 12px double #ffe398;
+}
+.menuItems .protect .deco {
+  opacity: 0.9;
+}
+.aqua .disc {
+  color: white;
+  background: #fff3;
+}
+.money .pay i {
+  font-size: 22px;
+}
+.menuItems {
+  padding-top: 7.7px;
+}
+[data-view='profile'] .caption,
+[data-view='appearance'] .caption {
+  padding: 21px 16px 8px;
+}
+[data-view='profile'] .field:has(small) .fieldEnd {
+  color: var(--active);
+  font-weight: 500;
+}
+[data-view='profile'] .sheet + .caption {
+  padding-top: 20px;
+}
+[data-view='settings'] .caption {
+  padding-top: 25.7px;
+}
+[data-view='settings'] .settings .caption:first-child {
+  padding-top: 25px;
+}
+[data-view='settings'] .sheet .item:has(small) {
+  min-height: 64.6px;
+}
+[data-view='settings'] .sheet .item {
+  min-height: 60.3px;
+}
+.sheet .item small {
+  font-size: 12px;
+}
+.bar {
+  padding-right: 8px;
+}
+.bar:has(.ttl) {
+  gap: 16px;
+}
+.bar:has(.ttl) > .ttl {
+  font-weight: 500;
+}
+.bar .ttl + span + button i,
+.bar > button:last-child i {
+  font-size: 26px;
+}
+.bar:has(.logo) {
+  padding-right: 16px;
+  gap: 12px;
+}
+.bar .logo {
+  margin-left: 8px;
+}
+.bar:has(.logo) button:last-child i {
+  font-size: 29px;
+}
+[data-view='appearance'] .modes {
+  padding-bottom: 22px;
+}
+[data-view='appearance'] .sheet + .caption {
+  padding-top: 25.5px;
+}
+[data-view='appearance'] .sheet:last-child div.field {
+  opacity: 0.5;
+}
+[data-view='home'] .promos {
+  margin-bottom: 4px;
+}
+[data-view='home'] .promos .art {
+  margin-bottom: 10px;
+}
+[data-view='home'] .promos button {
+  line-height: 13px;
+}
+[data-view='home'] .promos:has(.loading) {
+  margin-top: 8px;
+}
+[data-view='home'] .promos:has(+ .rail .wide) {
+  margin-top: 8px;
+  margin-bottom: 16px;
+}
+[data-view='home'] .promos:has(+ .rail .wide) button {
+  min-height: 128px;
+  justify-content: flex-start;
+}
+.game {
+  padding: 0 0 8px;
+}
+.game .art {
+  height: 96px;
+}
+.game:not(.shelf .game) {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+.game:not(.shelf .game) b {
+  font-size: 14px;
+  text-align: left;
+  padding-right: 18px;
+}
+.game:not(.shelf .game) small {
+  margin-top: auto;
+}
+.game:not(.shelf .game):after {
+  content: '☆';
+  font-size: 21px;
+  position: absolute;
+  bottom: 20px;
+  right: 8px;
+  color: var(--active);
+}
+.feature:not(.wide) .art {
+  height: 188px;
+}
+.shelf .line {
+  min-height: 40px;
+}
+.shelf .game .art {
+  margin-bottom: 0;
+}
+.shelf .game {
+  padding: 0;
+}
+.esport {
+  margin-top: 8px;
+}
+.gameleague .line {
+  padding: 4px 16px 8px;
+}
+.esport b {
+  font-size: 12px;
+}
+.liveDot {
+  margin-left: 8px;
+}
+[data-view='fav'] .empty small {
+  max-width: 290px;
+  margin: 8px auto 0;
+}
+[data-view='fav'] .empty {
+  padding-bottom: 15px;
+}
+[data-view='fav'] .bar {
+  padding-left: 16px;
+}
+.league .disc {
+  width: 28px;
+  height: 28px;
+}
+.league .disc i {
+  font-size: 21px;
+}
+.league {
+  gap: 11px;
+}
+.teams {
+  gap: 7px;
+}
+.league .sp {
+  align-self: center;
+}
+.side .crest {
+  max-height: 33px;
+}
+.score {
+  min-width: 68px;
+}
+.country .count {
+  min-width: 24px;
+  text-align: center;
+}
+.filterList .country > .row i {
+  font-size: 24px;
+}
+.filterList .country > button:last-child i {
+  font-size: 27px;
+}
+.filterList .country {
+  gap: 22px;
+}
+.filterList .country > .row {
+  gap: 10px;
+}
+.filterList .country > .row i {
+  width: 24px;
+}
+.filterList .country .muted i {
+  font-size: 24px;
+}
+.filterList {
+  padding-top: 11.25px;
+  gap: 6.13px;
+}
+.dock .inactive {
+  background: var(--disabled);
+  color: var(--secondary);
+}
+.dock .inactive:first-child {
+  background: var(--disabledLight);
+}
+.dock .inactive:last-child {
+  opacity: 0.68;
+}
+.dock {
+  box-shadow: 0 -4px 16px #0001;
+}
+.dock button {
+  font-weight: 500;
+}
+.marketBox label {
+  height: 54px;
+}
+.marketBox .row b {
+  font-weight: 500;
+}
+.marketBox .seg {
+  font-size: 12px;
+}
+.marketBox input[type='range']::-webkit-slider-runnable-track {
+  background: linear-gradient(
+    to right,
+    var(--active) var(--progress),
+    var(--canvas) var(--progress)
+  );
+}
+.marketBox input[type='range'] {
+  margin-top: 2px;
+}
+.marketBox .row {
+  margin: 7px 0;
+}
+.marketBox {
+  padding-bottom: 12px;
+}
+.marketBox .row .chip {
+  min-width: 0;
+}
+[data-view='search'] .bar {
+  gap: 20px;
+  padding-right: 8px;
+}
+[data-view='search'] .line > i {
+  color: var(--secondary);
+}
+[data-view='search'] .suggest {
+  gap: 16px 8px;
+}
+[data-view='search'] .chip i {
+  border-radius: 100%;
+}
+[data-view='list'] .bar:has(button[data-act='video']) .ttl {
+  left: calc(50% - 97px);
+  width: 143px;
+}
+[data-view='event'] .bar .ttl {
+  font-weight: 400;
+  font-size: 17px;
+  line-height: 20px;
+  left: 16%;
+  width: 58%;
+}
+[data-view='event'] .hero .teams {
+  padding-top: 4px;
+  padding-bottom: 38px;
+}
+[data-view='event'] .bar button {
+  color: white;
+}
+.hero .side .crest {
+  max-height: 40px;
+}
+.gameMenu .promos button {
+  height: auto;
+}
+.filterList .sp > i {
+  color: var(--secondary);
+}
+@media (max-width: 370px) {
+  [data-view='list'] .bar:has(button[data-act='video']) .ttl {
+    left: 15%;
+    width: 40%;
+  }
+  .money .pay {
+    font-size: 13px;
+  }
+  .bar .ttl {
+    font-size: 18px;
+  }
+  .menuItems .protect small,
+  .menuItems .offer small {
+    max-width: 150px;
+  }
+  .bar .logo {
+    font-size: 16px;
+  }
+}
+.crestMini {
+  display: inline-grid;
+  width: 20px;
+  height: 20px;
+  place-content: center;
+  font-size: 16px;
+}
+[data-view='markets'] .group:nth-child(2) .odds button:first-child b {
+  color: var(--rise);
+}
+[data-view='markets'] .group:nth-child(2) .odds button:nth-child(2) b {
+  color: var(--fall);
+}
+.drawer .item {
+  margin-bottom: 4px;
+}
+.hero + .rail {
+  padding-block: 8px !important;
+}
+body[data-view='event'] .hero .sub {
+  color: #eee;
+}
+.marketBox input:focus-visible {
+  outline: 2px solid var(--active);
+}
+.marketBox .swatch {
+  overflow: visible;
+}
+[data-view='profile'] .sheet + .caption {
+  padding-top: 22.4px;
+}
+[data-view='profile'] .caption:first-child,
+[data-view='appearance'] .caption:first-child {
+  padding-top: 21.25px;
+}
+[data-view='appearance'] .modes button {
+  gap: 10px;
+}
+[data-view='appearance'] .modes {
+  padding-bottom: 20px;
+}
+[data-view='appearance'] .sheet + .caption {
+  padding-top: 25.8px;
+}
+[data-view='appearance'] .settings .field:has(.switch) {
+  min-height: 48.8px;
+}
+[data-view='push'] .field:nth-child(-n + 2),
+[data-view='mail'] .field:nth-child(-n + 3),
+[data-view='bet'] .sheet:nth-of-type(5) .field:first-child,
+[data-view='bet'] .sheet:nth-of-type(7) .field {
+  min-height: 68.5px;
+  gap: 28px;
+}
+[data-view='bet'] .caption:first-child {
+  padding-top: 29px;
+}
+[data-view='bet'] .note + .caption {
+  padding-top: 21px;
+}
+[data-view='bet'] .sheet:nth-of-type(5) + .caption {
+  padding-top: 32px;
+}
+[data-view='bet'] .field .sp {
+  max-width: 260px;
+}
+[data-view='bet'] .field:has(.switch) .sp {
+  max-width: 244px;
+}
+.drawer:has(.onePanel) {
+  padding-bottom: 8px;
+}
+.drawer:has(.onePanel) h2 {
+  margin: 10px 0 10px;
+}
+.onePanel .field {
+  min-height: 48px;
+  padding: 8px 10px 8px 16px;
+}
+.explain {
+  margin-top: 10px;
+}
+.drawer:has(.onePanel) .primary {
+  height: 40px;
+  padding: 0;
+}
+.drawer:has(.onePanel) #oneVal {
+  padding: 6px 4px;
+}
+.drawer:has(.onePanel) #oneVal:disabled {
+  opacity: 0.32;
+}
+.shade:has(.onePanel) {
+  background: #0008;
+}
+.formatGrid button {
+  padding: 0 10px 0 16px;
+}
+.formatGrid .muted,
+.settings .muted {
+  opacity: 0.65;
+}
+[data-view='settings'] .sheet .item {
+  min-height: 60.4px;
+}
+[data-view='settings'] .caption {
+  padding-top: 25.8px;
+}
+[data-view='settings'] .settings .caption:first-child {
+  padding-top: 25px;
+}
+[data-view='home'] .rail .card {
+  min-height: 200.4px;
+}
+.splash section {
+  transform: translateY(14px);
+}
+.splash .logo {
+  font-size: clamp(40px, 12vw, 54px);
+  transform: scaleX(1.2);
+}
+.splash .balls {
+  margin-top: 34px;
+}
+.splash small {
+  font-size: 10px;
+}
+[data-view='mail'] .settings .field {
+  min-height: 68.3px;
+}
+[data-view='layout'] .settings .caption:first-child {
+  padding-top: 21.25px;
+}
+[data-view='filter'] .country button:last-child .accent i {
+  background: radial-gradient(circle at center, white 0 48%, transparent 50%);
+}
+[data-view='list'] .periods {
+  padding: 12px 12px 0;
+}
+[data-view='list'] .periods + .sportLabel {
+  padding-top: 18px;
+}
+[data-view='list'] .bar:not(:has(button[data-act='video'])) .ttl {
+  left: 23%;
+  width: 54%;
+}
+.flag {
+  isolation: isolate;
+}
+.field:has(small) .fieldEnd {
+  flex-shrink: 0;
+}

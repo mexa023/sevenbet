@@ -1,0 +1,54 @@
+# O‘zgarishlar tarixi
+
+Versiya — `package.json` dagi `version`, yig‘ilish — Android `versionCode`.
+
+## 1.5 · yig‘ilish 14 — Arxitektura
+
+- Marshrutlash: `core/routes.js` xaritasi. Katta `switch` lar (`core/pages.js`, `features/account/pages.js`, `render.js`) bo‘limlar bo‘yicha modullarga bo‘lindi: `account/help`, `inbox`, `access`, `wallet`, `promo`; `sports/pages`, `builder`, `event`; `tickets/pages`, `scanner`; `games/pages`; `settings/pages`; `search/pages`.
+- Ma’lumotlar qatlami: `data/sports.js`, `data/games.js`, `data/payments.js`, `data/navigation.js`, `data/app.js`. Funksiyalar ichidagi katalog qiymatlari shu yerga ko‘chirildi.
+- Sahifa qoliplari `ui/layout.js` da (`view`, `info`, `listPage`, `entry`).
+- Versiyaning yagona manbai `package.json`. Manifest va ilova ichidagi versiya yozuvlari avtomatik yangilanadi (`tools/version.mjs`).
+- Amallar zanjiri `core/events.js` da aniq ro‘yxat ko‘rinishida.
+- `home`, `menu`, `favorites`, `search` o‘z papkalariga ko‘chirildi.
+- Yangi `routes` sinovi barcha 61 sahifani ikkala mavzu va uch tilda ochib tekshiradi. U topgan xato tuzatildi: qoralamasiz ochilgan kupon tuzish sahifasi.
+- npm skriptlari: `check`, `build`, `build:test`, `test`, `apk`, `sync-version`, `clean`. `tests/run.py` tanlangan to‘plamlarni ishga tushiradi.
+- Voqea sahifasi: market guruhlari (Barcha marketlar, O‘yinchilar, Ommabop), qidiruv, tagiga chizilgan bo‘lim yorliqlari, Liniya voqeasi uchun taymer, yig‘ilgan qo‘shimcha marketlar (Total, Fora, Keyingi gol, Aniq hisob).
+- Saralanganlar sarlavhasiga qidiruv tugmasi qo‘shildi.
+
+## 1.4 · yig‘ilish 13 — O‘yin garovi
+
+- O‘yin oldi ekrani: demo balans, “GAROV TIKING” taxtasi, garov, MIN / X2 / X/2 / MAX, garov tanlash, Play.
+- Demo garov kamida 3 000 сўм; yakunda ochkoga qarab demo yutuq.
+
+## 1.4 · yig‘ilish 12 — Menyu va profil
+
+- Menyu, profil va Sozlashlar asl ilova bilan solishtirildi; matnlar tuzatildi.
+- Betkonstruktor: sport chiplari, Liniya uchrashuvlari, “Jamoaga qo‘shish”, jamlanma.
+- Kuponlar skaneri: kod maydoni, Skanerlash va Tekshirish.
+
+## 1.4 · yig‘ilish 11 — Games
+
+- Demo djekpot banneri, Games → Barchasi sahifasi (toifa chiplari, filtr, DEMO/BEST, “Yutuq quyidagicha”, o‘yinlar menyusi), o‘yin yuklanish ekrani.
+
+## 1.4 · yig‘ilish 10 — Kazino va Esports
+
+- Kazino: Promo (turnirlar, sovg‘alar, promo kod), Saralanganlar/Ko‘rildi, My casino bloklari.
+- Esports: o‘yin bo‘yicha guruhlangan TOP LIVE va Liniya, Virtual Sport, Turnirlar LIVE va Liniya; uchta kibersport Liniya voqeasi.
+
+## 1.4 · yig‘ilish 9 — Sport, Top va demo to‘ldirish
+
+- Sport: chempionat kartalari, LIVE va Liniya chempionatlari, “Soon” taymeri, Kun ekspressi bloklari.
+- Top: Kazino, Games va Esports bloklari.
+- Demo hisobni to‘ldirish sahifasi (karta ma’lumoti so‘ralmaydi); balans yetmasa o‘yin to‘ldirishga yo‘naltiradi.
+
+## 1.4 · yig‘ilish 6–8 — Modullar va tarjima
+
+- Kod 44 modulga ajratildi, esbuild yig‘ish va Chrome sinovlari.
+- Ingliz va rus tillari, tor ekranlar va klaviatura moslashuvi.
+
+## 1.1–1.4 — Dastlabki versiyalar
+
+- 1.1: Sport, LIVE, Liniya, chempionatlar, mavzular, yuklanish animatsiyasi.
+- 1.2: Sevenbet nomi, Games va Kazino, 16 mini-o‘yin.
+- 1.3: Profil, menyu, sozlamalar, xavfsizlik.
+- 1.4: Saralanganlar, Kupon va Tarix.
