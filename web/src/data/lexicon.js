@@ -716,7 +716,57 @@ Oz 3.5|Under 3.5|Меньше 3.5
 Fora 1 (-1)|Handicap 1 (-1)|Фора 1 (-1)
 Fora 2 (+1)|Handicap 2 (+1)|Фора 2 (+1)
 Gol yo‘q|No goal|Гола нет
-Ommabop|Popular|Популярное`
+Ommabop|Popular|Популярное
+Oltin tanga|Gold coin|Золотая монета
+Uch stakan|Three cups|Три стакана
+Yuqori-past|Higher-lower|Больше-меньше
+Mina maydoni|Minefield|Минное поле
+Kubik dueli|Dice duel|Дуэль костей
+Karta jangi|Card war|Карточная война
+Toj va langar|Crown and anchor|Корона и якорь
+Andar Bahar|Andar Bahar|Андар Бахар
+Tanga qaysi tomoni bilan tushishini tanlang: Toj yoki Raqam. To‘g‘ri tanlov garovni 1.96 barobar qaytaradi.|Choose which side the coin lands on: Crown or Number. A correct pick returns 1.96× the bet.|Выберите, какой стороной упадёт монета: Корона или Число. Верный выбор возвращает ставку ×1.96.
+Shar uchta stakandan biri ostida. Stakanni tanlang: shar topilsa garov 2.88 barobar qaytadi.|The ball is under one of three cups. Pick a cup: find the ball to get 2.88× the bet.|Шарик под одним из трёх стаканов. Выберите стакан: если шарик найден, ставка возвращается ×2.88.
+Keyingi karta yuqorimi yoki pastmi? Har to‘g‘ri taxmin koeffitsiyentni oshiradi. Istalgan payt yutuqni oling.|Will the next card be higher or lower? Each correct guess raises the multiplier. Cash out at any time.|Следующая карта выше или ниже? Каждый верный ответ повышает коэффициент. Забирайте выигрыш в любой момент.
+Maydonda 3 ta mina yashiringan. Olmoslarni oching va istalgan payt yutuqni oling. Mina chiqsa garov yutqaziladi.|3 mines are hidden on the field. Open diamonds and cash out at any time. Hitting a mine loses the bet.|На поле спрятаны 3 мины. Открывайте алмазы и забирайте выигрыш в любой момент. Мина — ставка проиграна.
+Siz va diler ikkitadan kubik tashlaysiz. Yig‘indisi katta bo‘lgan yutadi, durrangda garov qaytadi.|You and the dealer roll two dice each. The higher total wins; a tie returns the bet.|Вы и дилер бросаете по две кости. Побеждает большая сумма, при ничьей ставка возвращается.
+Siz va dilerga bittadan karta beriladi. Kim yutishini tanlang: Siz yoki Diler 1.96, Durrang 8 barobar.|You and the dealer get one card each. Pick the winner: You or Dealer pays 1.96×, Tie pays 8×.|Вам и дилеру даётся по одной карте. Выберите победителя: Вы или Дилер ×1.96, Ничья ×8.
+Belgini tanlang. U bitta, ikkita yoki uchta kubikda chiqsa garov 2, 3 yoki 4 barobar qaytadi.|Pick a symbol. If it shows on one, two or three dice, the bet returns 2×, 3× or 4×.|Выберите символ. Если он выпадет на одной, двух или трёх костях, ставка вернётся ×2, ×3 или ×4.
+Joker bilan bir xil qiymatli karta qaysi tomonga birinchi tushishini toping: Andar yoki Bahar.|Guess which side the first card matching the joker lands on: Andar or Bahar.|Угадайте, на какую сторону первой упадёт карта того же достоинства, что и джокер: Андар или Бахар.
+Toj|Crown|Корона
+Raqam|Number|Число
+Tomonni tanlang|Choose a side|Выберите сторону
+Tanga aylanmoqda…|The coin is spinning…|Монета вращается…
+topdingiz|you guessed it|угадали
+omad kelmadi|no luck|не повезло
+Shar qaysi stakan ostida?|Which cup hides the ball?|Под каким стаканом шарик?
+Ochilmoqda…|Revealing…|Открываем…
+1-stakan|Cup 1|Стакан 1
+2-stakan|Cup 2|Стакан 2
+3-stakan|Cup 3|Стакан 3
+Shar topildi|Ball found|Шарик найден
+Yuqori|Higher|Выше
+Past|Lower|Ниже
+Olish|Cash out|Забрать
+Olindi|Cashed out|Забрано
+Xato taxmin|Wrong guess|Неверно
+Olmoslar|Diamonds|Алмазы
+Mina!|Mine!|Мина!
+Hamma olmoslar topildi|All diamonds found|Все алмазы найдены
+Kubiklarni tashlang|Roll the dice|Бросайте кости
+Tashlash|Roll|Бросить
+Siz|You|Вы
+Durrang|Tie|Ничья
+Kim yutishini tanlang|Pick the winner|Выберите победителя
+Belgini tanlang|Pick a symbol|Выберите символ
+Mos kelmadi|No match|Совпадений нет
+Joker|Joker|Джокер
+Andar|Andar|Андар
+Bahar|Bahar|Бахар
+Siz yutdi|You win|Вы выиграли
+Diler yutdi|Dealer wins|Победил дилер
+Andar yutdi|Andar wins|Выиграл Андар
+Bahar yutdi|Bahar wins|Выиграл Бахар`
   .split('\n')
   .map((v) => v.split('|'));
 
@@ -764,5 +814,7 @@ export const patterns = [
   [/^(\d+) yulduz$/, '$1 stars', '$1 звёзд'],
   [/^Yig‘indi · (\d+)$/, 'Sum · $1', 'Сумма · $1'],
   [/^(\d+) ta mos keldi$/, '$1 matched', 'Совпадений: $1'],
+  [/^Shar (\d)-stakanda$/, 'The ball was under cup $1', 'Шарик был под стаканом $1'],
+  [/^Oldingi: (.+)$/, 'Previous: $1', 'Предыдущая: $1'],
   [/^Kun ekspressi № (\d+)$/, 'Accumulator of the day № $1', 'Экспресс дня № $1'],
 ];

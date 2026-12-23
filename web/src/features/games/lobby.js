@@ -253,7 +253,7 @@ function casinoHub() {
   return [h, '<div class="lobby hub">' + body + '</div>', true];
 }
 // Ochilgan o‘yinlar (db.seen ichida 100 + id ko‘rinishida saqlanadi).
-const seenGames = () => db.seen.filter((x) => x >= 100 && x < 116).map((x) => x - 100);
+const seenGames = () => db.seen.filter((x) => x >= 100 && x < 100 + games.length).map((x) => x - 100);
 const day = 864e5;
 function tourDates(from, length) {
   const start = new Date();

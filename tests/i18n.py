@@ -102,9 +102,10 @@ with sync_playwright() as pw:
         page.evaluate(f"pref.locale = {loc}; pref.out = false; acct.funds = 100000; nav('media', 0, true)")
         page.wait_for_timeout(40)
         click('play')
-        zone = page.inner_text('#playzone')
+        zone = page.inner_text('main')
         assert spin_word in zone and rules_sub in zone, (loc, zone)
-        click('finishGame')
+        page.locator('header [data-act="back"]').click()
+        assert page.evaluate('gameState === null')
 
     # Keyboard / input interaction under short viewport (soft-keyboard simulation 360x420)
     page.set_viewport_size({'width': 360, 'height': 420})

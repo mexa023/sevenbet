@@ -40,7 +40,7 @@ function gameDetail() {
       studios[studioOf[id]] +
       ' · Demo balans · Haqiqiy pul ishlatilmaydi</small></div></div>' +
       title('Tavsiya etilganlar', allGames(9)) +
-      carousel([1, 3, 6, 9, 11].map((n) => (id + n) % 16)),
+      carousel([1, 3, 6, 9, 11].map((n) => (id + n) % games.length)),
     false,
   ];
 }

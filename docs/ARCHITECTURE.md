@@ -104,7 +104,7 @@ Telefondagi mavjud ma’lumot yo‘qolmasligi uchun kalit nomi (`soib1`) va eski
 | Fayl | Mazmun |
 |---|---|
 | `data/sports.js` | Sport turlari, demo voqealar, Liniya boshlanish vaqtlari, ommabop chempionatlar |
-| `data/games.js` | 16 ta o‘yin, studiyalar, guruhlar, qoidalar, turnirlar, “Yutuq quyidagicha” ko‘paytuvchilari |
+| `data/games.js` | 24 ta o‘yin, studiyalar, guruhlar, qoidalar, turnirlar, “Yutuq quyidagicha” ko‘paytuvchilari |
 | `data/payments.js` | Demo to‘lov usullari (faqat nom va belgi) va to‘ldirish summalari |
 | `data/navigation.js` | Yuqori yorliqlar va pastki menyu |
 | `data/lexicon.js` | O‘zbek → ingliz/rus lug‘ati va sonli qoliplar |
@@ -116,6 +116,22 @@ Telefondagi mavjud ma’lumot yo‘qolmasligi uchun kalit nomi (`soib1`) va eski
 Interfeys o‘zbekcha yoziladi. `core/i18n.js` DOM o‘zgarishlarini kuzatadi va matn tugunlarini `data/lexicon.js` bo‘yicha ingliz yoki rus tiliga almashtiradi. `" · "`, `". "`, `" – "`, `", "` bilan ajratilgan qismlar alohida tarjima qilinadi. Sonli matnlar uchun `patterns` ro‘yxatiga qolip qo‘shing. Kupon va tarixda kanonik o‘zbekcha matn saqlanadi, shuning uchun til almashganda yozuvlar buzilmaydi.
 
 Yangi matn qo‘shganda lug‘atga ham qator qo‘shing. `tests/i18n.py` ingliz va rus rejimida o‘zbekcha belgilar qolmaganini tekshiradi.
+
+## O‘yinlar
+
+`features/games/engine.js` o‘yin jarayonini boshqaradi: garovni yechadi, o‘yin taxtasini chizadi, natija va yutuqni hisoblaydi. Birinchi 16 o‘yin dvigatel ichida, yangilari `features/games/titles/` da alohida modul sifatida yoziladi:
+
+```js
+export default {
+  init(g, k) {},              // boshlang‘ich holat
+  view(g, k) {                 // { info, board, controls } — HTML bo‘laklari
+    return { info: '…', board: '…', controls: k.button(0, 'Tugma') };
+  },
+  move(g, n, k) {},            // round:n tugmasi bosilganda; yakun: k.finish(ochko, matn)
+};
+```
+
+`k` — dvigatel beradigan yordamchilar: `rand`, `shuffle`, `seq`, `grid`, `button`, `cards`, `label`, `finish`, `later`, `draw`. Modul dvigatelni import qilmaydi. Yangi o‘yin qo‘shish: modulni `titles/index.js` reestriga yozing, `data/games.js` da nom, studiya, qoida, guruh va `winUp` qo‘shing, `features/games/cards.js` dagi `vectorArt` ga muqova bering.
 
 ## Demo pul qoidalari
 

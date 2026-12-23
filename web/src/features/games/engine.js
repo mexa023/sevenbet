@@ -5,6 +5,7 @@ import { games, rules } from '../../data/games.js';
 import { scores, save, acct } from '../../core/storage.js';
 import { payout, money } from './stake.js';
 import { flip } from '../../core/helpers.js';
+import { titles } from './titles/index.js';
 
 const rand = (n) => Math.floor(Math.random() * n),
   seq = (n) => Array.from({ length: n }, (_, i) => i);
@@ -27,6 +28,25 @@ function stopPlay() {
   session.gameState = null;
 }
 const button = (n, t, c = '') => btn('round:' + n, t, c || 'primary');
+const grid = (n, cols, fn) =>
+  '<div class="puzzle" style="--columns:' + cols + '">' + seq(n).map(fn).join('') + '</div>';
+const cardLabel = (c) => 'A 2 3 4 5 6 7 8 9 10 J Q K'.split(' ')[c % 13] + '♠♣♥♦'[Math.floor(c / 13)];
+// titles/ dagi o‘yinlar uchun yordamchilar (modullar dvigatelni import qilmaydi).
+function kit(g) {
+  return {
+    rand,
+    shuffle,
+    seq,
+    grid,
+    button,
+    label: cardLabel,
+    cards: (list, hidden = false) =>
+      hidden ? '<div class="poker">' + list.map(() => '<span>◆</span>').join('') + '</div>' : hand(list),
+    finish: (points, text) => finish(g, points, text),
+    later: (delay, fn) => later(g, delay, fn),
+    draw: () => draw(g),
+  };
+}
 function play() {
   app.classList.add('playing');
   const g = (session.gameState = {
@@ -69,16 +89,17 @@ function play() {
   }
   if (session.arg === 14) g.deck = shuffle(['🗝', '🗝', '🗝', '💎', '💎', '💎', '💎', '💥', '💥']);
   if (session.arg === 15) g.draw = shuffle(seq(16)).slice(0, 6);
+  titles[session.arg]?.init(g, kit(g));
+  // O‘yin o‘yin oldi taxtasining o‘zida o‘ynaladi: sarlavha, garov va boshqaruv joyida qoladi.
   $('main').innerHTML =
-    '<div class="arenaPlay">' +
-    cover(session.arg) +
-    '<section><div class="row">' +
-    btn('finishGame', icon('close'), 'leave', 'Yopish') +
-    '<b class="sp">' +
-    games[session.arg] +
-    '</b><b class="gIn">' +
+    '<div class="gTable inPlay"><div class="gBoard"><div class="gTitle" id="gStatus"></div><div class="gSide">' +
+    btn('rules', icon('help_outline'), '', 'Qoidalar') +
+    '</div><div id="playzone"></div><div class="gStake">Garov · ' +
     money(session.stakeNow || 0) +
-    '</b><b>DEMO</b></div><div id="playzone"></div></section></div>';
+    '</div></div><div id="gControls"></div><p class="gHint">' +
+    rules[session.arg] +
+    '</p></div>';
+  balance();
   $('main').scrollTop = 0;
   draw(g);
   launch();
@@ -183,9 +204,8 @@ function draw(g) {
     controls = '',
     info = g.info,
     id = g.id;
-  const grid = (n, cols, fn) =>
-    '<div class="puzzle" style="--columns:' + cols + '">' + seq(n).map(fn).join('') + '</div>';
-  if (id === 0 || id === 10) {
+  if (titles[id]) ({ info, board, controls } = titles[id].view(g, kit(g)));
+  else if (id === 0 || id === 10) {
     board =
       '<div class="wheelBox"><div id="wheel" class="' +
       (id === 0 ? 'goldWheel' : 'redWheel') +
@@ -298,10 +318,9 @@ function draw(g) {
     );
     controls = button(16, 'Natija · ' + g.opened.length + '/4');
   }
+  $('#gStatus').innerHTML = g.ended ? 'Tur yakunlandi' : info || games[id];
   z.innerHTML =
-    '<div class="gameInfo">' +
-    (g.ended ? 'Tur yakunlandi' : info) +
-    '</div><div class="gameBoard">' +
+    '<div class="gameBoard">' +
     board +
     '</div>' +
     (g.ended
@@ -311,13 +330,21 @@ function draw(g) {
         g.end +
         '</div><div class="winLine">Yutuq · ' +
         money(g.win || 0) +
-        '</div><small>Balans · ' +
-        money(acct.funds) +
-        '</small></div><div class="gameCtrl">' +
-        btn('finishGame', 'Chiqish', 'ghost') +
-        btn('play', 'Yana o‘ynash', 'primary') +
-        '</div>'
-      : '<div class="gameCtrl">' + controls + '</div><p>' + rules[id] + '</p>');
+        '</div></div>'
+      : '');
+  $('#gControls').innerHTML = g.ended
+    ? '<div class="gPlayRow">' +
+      btn('finishGame', icon('close'), 'gRound', 'Chiqish') +
+      btn('play', icon('replay'), 'gPlay', 'Yana o‘ynash') +
+      btn('gHistory', icon('history'), 'gRound', 'Tarix') +
+      '</div>'
+    : '<div class="gameCtrl">' + controls + '</div>';
+  balance();
+}
+// Sarlavhadagi demo balans garov yechilganda va yutuq qo‘shilganda yangilanadi.
+function balance() {
+  const el = $('.gBal b');
+  if (el) el.textContent = money(acct.funds);
 }
 function tickGame(g) {
   if (!valid(g)) return;
@@ -354,6 +381,7 @@ function move(i) {
   const g = session.gameState;
   if (!g || !valid(g) || g.locked) return;
   let id = g.id;
+  if (titles[id]) return titles[id].move(g, i, kit(g));
   if (id === 0 || id === 10) {
     const pick = rand(8);
     g.angle = 1800 - 45 * pick;

@@ -16,6 +16,14 @@ const games = [
   'Marlin',
   'Sirli sandiq',
   'Nil lochini',
+  'Oltin tanga',
+  'Uch stakan',
+  'Yuqori-past',
+  'Mina maydoni',
+  'Kubik dueli',
+  'Karta jangi',
+  'Toj va langar',
+  'Andar Bahar',
 ];
 const studios = [
   'Polar Play',
@@ -31,14 +39,14 @@ const studios = [
   'Orbit',
   'Karat',
 ];
-const studioOf = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 0, 6, 3, 2];
+const studioOf = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 0, 6, 3, 2, 9, 1, 5, 10, 8, 0, 7, 11];
 const groups = [
   ['Slotlar', [9, 8, 15, 7, 3, 4]],
-  ['Narvon', [14, 3, 6, 4, 13]],
-  ['Suyaklar', [11, 0, 10, 14]],
-  ['Kartali', [12, 4, 6, 15]],
-  ['Lotoreyalar', [7, 5, 0, 11, 9]],
-  ['Boshqa o‘yinlar', [1, 2, 13, 10, 14, 5]],
+  ['Narvon', [19, 14, 3, 18, 6, 4, 13]],
+  ['Suyaklar', [20, 11, 22, 0, 10, 14]],
+  ['Kartali', [21, 12, 23, 18, 4, 6, 15]],
+  ['Lotoreyalar', [7, 16, 5, 0, 11, 9]],
+  ['Boshqa o‘yinlar', [17, 1, 16, 2, 19, 13, 10, 14, 5]],
   ['Slotlar. Mashhurlar', [5, 9, 8, 15, 4, 3]],
   ['Layv kazino. Mashhurlar', [10, 12, 11, 0, 7]],
   ['Tavsiya etilganlar', [8, 15, 14, 6, 0, 4]],
@@ -50,8 +58,8 @@ const groups = [
   ['Krash-o‘yinlar', [5, 1, 13]],
   ['Keno', [15, 7, 0]],
   ['Ov va baliq ovlash', [13, 6, 8]],
-  ['Karta o‘yinlari', [12, 4, 11]],
-  ['Mahoratli o‘yinlar', [2, 1, 13, 6, 3]],
+  ['Karta o‘yinlari', [12, 21, 23, 4, 11]],
+  ['Mahoratli o‘yinlar', [2, 19, 1, 13, 6, 3]],
 ];
 const cats = [0, 7, 10, 11, 12, 13, 14, 15, 16, 17, 18];
 const categoryNames = [
@@ -101,11 +109,21 @@ const rules = [
   'Baliq qarmoq ostiga kelganida tuting. Besh urinishda imkon qadar ko‘p baliq tuting.',
   'Uchta sandiqda kalit bor. Xavfli sandiqni ochishdan oldin ochkolarni oling.',
   '1 dan 16 gacha to‘rtta son tanlang. Tasodifiy olti sondan mos kelgan har biri uchun 25 ochko oling.',
+  'Tanga qaysi tomoni bilan tushishini tanlang: Toj yoki Raqam. To‘g‘ri tanlov garovni 1.96 barobar qaytaradi.',
+  'Shar uchta stakandan biri ostida. Stakanni tanlang: shar topilsa garov 2.88 barobar qaytadi.',
+  'Keyingi karta yuqorimi yoki pastmi? Har to‘g‘ri taxmin koeffitsiyentni oshiradi. Istalgan payt yutuqni oling.',
+  'Maydonda 3 ta mina yashiringan. Olmoslarni oching va istalgan payt yutuqni oling. Mina chiqsa garov yutqaziladi.',
+  'Siz va diler ikkitadan kubik tashlaysiz. Yig‘indisi katta bo‘lgan yutadi, durrangda garov qaytadi.',
+  'Siz va dilerga bittadan karta beriladi. Kim yutishini tanlang: Siz yoki Diler 1.96, Durrang 8 barobar.',
+  'Belgini tanlang. U bitta, ikkita yoki uchta kubikda chiqsa garov 2, 3 yoki 4 barobar qaytadi.',
+  'Joker bilan bir xil qiymatli karta qaysi tomonga birinchi tushishini toping: Andar yoki Bahar.',
 ];
 
 // Games → Barchasi kartalari: “Yutuq quyidagicha” ko‘paytuvchisi va BEST belgisi.
-const winUp = [252, 3080, 2551, 2000, 100, 3000, 2000, 252, 800, 1500, 500, 36, 21, 1000, 5000, 250];
-const best = [3, 4, 8, 12, 15];
+const winUp = [
+  252, 3080, 2551, 2000, 100, 3000, 2000, 252, 800, 1500, 500, 36, 21, 1000, 5000, 250, 2, 3, 30, 24, 2, 8, 4, 2,
+];
+const best = [3, 4, 8, 12, 15, 19, 22];
 
 // Promo sahifasidagi turnirlar: [muqova, sovrin, nom, boshlanish (kun), davomiylik (kun), bosqichli].
 const tours = [

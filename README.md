@@ -1,4 +1,4 @@
-# Sevenbet 1.5 · Android yig‘ilishi 14
+# Sevenbet 1.6 · Android yig‘ilishi 15
 
 Android WebView ichida ishlaydigan oflayn demo. Paket nomi `uz.soibbetter.demo`, saqlash kaliti `soib1`. Ilova o‘zbek, ingliz va rus tillarida ishlaydi. Sport voqealari, hisob, garov va natijalar namunaviy, pul faqat demo balansda.
 
@@ -37,7 +37,7 @@ Tayyor ko‘rinishni brauzerda ochish uchun loyiha ildizidagi `Korish/index.html
 
 ## Versiya
 
-Yagona manba — `package.json`: `version` (`1.5.0` → Android `versionName` 1.5) va `sevenbet.build` (`versionCode`). Yangi APK oldidan `sevenbet.build` ni bittaga oshiring. Ilova ichidagi “Sevenbet v.1.5” kabi yozuvlar `data/app.js` orqali avtomatik yangilanadi.
+Yagona manba — `package.json`: `version` (`1.6.0` → Android `versionName` 1.6) va `sevenbet.build` (`versionCode`). Yangi APK oldidan `sevenbet.build` ni bittaga oshiring. Ilova ichidagi “Sevenbet v.1.6” kabi yozuvlar `data/app.js` orqali avtomatik yangilanadi.
 
 ## Imzo
 

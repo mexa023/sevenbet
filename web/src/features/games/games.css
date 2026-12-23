@@ -395,13 +395,8 @@
 .gameHero + .stack .primary {
   font-size: 17px;
 }
-#app.playing header,
 #app.playing footer {
   display: none;
-}
-#app.playing main {
-  padding: 0;
-  background: #051426;
 }
 .arenaPlay {
   min-height: 100%;
@@ -1123,4 +1118,192 @@
   margin-top: 6px;
   font-weight: 700;
   color: #ffd84d;
+}
+/* O‘yin jarayoni: taxta ichidagi maydon, natija va tugmalar */
+.inPlay .gBoard {
+  min-height: 56vh;
+  align-content: start;
+}
+.inPlay .gTitle {
+  width: 70%;
+}
+.inPlay .gSide {
+  top: 12px;
+  left: 10px;
+}
+.inPlay #playzone {
+  width: 100%;
+  position: relative;
+}
+.inPlay .gameBoard {
+  min-height: min(40vh, 330px);
+  background: #062e2a99;
+  border-color: #5fc9bd55;
+}
+.inPlay .reward {
+  margin-top: 10px;
+  padding: 10px;
+  border-radius: 14px;
+  background: #00000055;
+  text-align: center;
+}
+.inPlay .gameCtrl {
+  margin: 0;
+  padding: 16px;
+}
+.inPlay .gameCtrl button {
+  border: 2px solid #d8b45a;
+  background: #6c1aa6;
+  color: white;
+}
+.inPlay .gameCtrl .primary {
+  background: radial-gradient(circle at 40% 35%, #c45cff, #7d1fb3 75%);
+  color: white;
+}
+.inPlay #gControls .gPlayRow {
+  padding-top: 16px;
+}
+.gHint {
+  margin: 4px 16px 0;
+  font-size: 12px;
+  line-height: 1.45;
+  text-align: center;
+  color: #c9b8dc;
+}
+/* Vektor muqovalar (16+ o‘yinlar) */
+.poster.vec {
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 50% 36%, var(--a), var(--b) 74%);
+}
+.poster.vec:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(120deg, transparent 38%, #ffffff2e 48%, transparent 58%),
+    repeating-radial-gradient(circle at 18% 22%, #ffffff17 0 2px, transparent 2px 13px);
+}
+.poster.vec b {
+  position: relative;
+  font-size: 54cqmin;
+  line-height: 1;
+  filter: drop-shadow(0 6px 10px #0009);
+}
+/* Yangi o‘yin maydonlari */
+.coin {
+  width: 132px;
+  height: 132px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 64px;
+  font-weight: 900;
+  color: #6b3b00;
+  background: radial-gradient(circle at 40% 35%, #fff2b0, #f2b21b 60%, #9a5c00);
+  border: 6px solid #ffd76a;
+  box-shadow: 0 10px 24px #0008;
+}
+.coin.flip {
+  animation: coinFlip 0.9s ease-in-out;
+}
+@keyframes coinFlip {
+  50% {
+    transform: rotateY(900deg) scale(1.2);
+  }
+  to {
+    transform: rotateY(1800deg);
+  }
+}
+.cups {
+  display: flex;
+  gap: 14px;
+  align-items: end;
+  padding-top: 40px;
+}
+.cupBtn {
+  position: relative;
+  width: 76px;
+  height: 104px;
+  display: grid;
+  place-items: end center;
+}
+.cupLift {
+  display: block;
+  transition: transform 0.5s;
+}
+.cupLift.up {
+  transform: translateY(-34px);
+}
+.cupSvg {
+  width: 72px;
+}
+.ball {
+  position: absolute;
+  bottom: 4px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff, #c9c9c9);
+}
+.prevCard {
+  margin-top: 10px;
+  color: #cfe9e5;
+}
+.diceRow,
+.warRow,
+.abRow {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  margin: 6px 0;
+}
+.diceRow small,
+.warRow small,
+.abRow small {
+  color: #cfe9e5;
+}
+.die {
+  display: inline-grid;
+  place-items: center;
+  width: 62px;
+  height: 62px;
+  margin: 0 5px;
+  border-radius: 12px;
+  background: #fff;
+  color: #1b1b1b;
+  font-size: 48px;
+  line-height: 1;
+  box-shadow: 0 6px 14px #0007;
+}
+.die.roll {
+  animation: dieRoll 0.7s linear;
+}
+@keyframes dieRoll {
+  to {
+    transform: rotate(720deg);
+  }
+}
+.die.sym {
+  font-size: 34px;
+}
+.die.hitDie {
+  outline: 4px solid #ffd84d;
+}
+.symDice {
+  display: flex;
+  justify-content: center;
+}
+.symPick {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+  width: 100%;
+}
+.inPlay .gameCtrl .symBtn {
+  padding: 12px 0;
+  font-size: 20px;
+}
+.abJoker {
+  margin-bottom: 6px;
 }

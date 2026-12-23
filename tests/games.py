@@ -33,9 +33,9 @@ with sync_playwright() as pw:
  p.evaluate("tab=4;nav('home',0,true)");assert p.locator('.jackpot').count()==1
  click('gamesHub:0');assert p.evaluate("page==='gamesHub'&&arg===0") and p.locator('footer.gFoot button').count()==4
  assert p.locator('.gCard').count()==6 and 'Yutuq quyidagicha' in p.inner_text('main')
- click('gcat:3');assert p.evaluate("arg===3&&section===0") and p.locator('.gCard').count()==4
+ click('gcat:3');assert p.evaluate("arg===3&&section===0") and p.locator('.gCard').count()==7
  click('gfilter');click('section:1');assert p.evaluate("section===1")
- click('gcat:9');assert p.locator('.gCard').count()==16
+ click('gcat:9');assert p.locator('.gCard').count()==24
  # Demo garov: MIN 3000, X2, X/2, MAX, tanlash; o'yin boshida yechiladi, yakunda yutuq qo'shiladi
  p.evaluate("pref.stake=3000;acct.funds=100000;nav('media',2,true)")
  click('stake:1');assert p.evaluate("pref.stake===6000");click('stake:2');assert p.evaluate("pref.stake===3000")
@@ -68,9 +68,21 @@ with sync_playwright() as pw:
   p.wait_for_selector('.reward',timeout=3600)
   print(i,p.inner_text('.reward'),flush=True)
   click('play');p.evaluate('back()');assert p.locator('[data-act="play"]').count()==1
- assert p.evaluate('scores.rounds')==16
+ # Yangi o'yinlar (16–23): har biri yakunlanadi, garov yechiladi va natija ko'rsatiladi
+ finish_moves={16:'move(0)',17:'move(0)',18:'move(2)',19:'move(25)',20:'move(0)',21:'move(0)',22:'move(0)',23:'move(0)'}
+ for gid,mv in finish_moves.items():
+  p.evaluate(f"acct.funds=100000;pref.stake=3000;gameState=null;nav('media',{gid},true)")
+  click('play');assert p.evaluate("acct.funds===97000")
+  p.evaluate(mv);p.wait_for_selector('.reward',timeout=3000)
+  print(gid,p.inner_text('.reward').split('\n')[0],flush=True)
+  if gid==16:grab('coin')
+ p.evaluate("acct.funds=100000;gameState=null;nav('media',19,true)");click('play')
+ p.evaluate("const m=gameState.mines;const safe=[...Array(25).keys()].find(i=>!m.includes(i));move(safe)")
+ assert p.evaluate("gameState.opened.length===1&&gameState.mult>1")
+ p.evaluate("move(25)");assert p.evaluate("gameState.ended&&gameState.pts>25")
+ assert p.evaluate('scores.rounds')==25
  p.reload();p.wait_for_selector('main')
- assert p.evaluate('scores.rounds===16 && db.media.includes(0)')
+ assert p.evaluate('scores.rounds===25 && db.media.includes(0)')
  assert not errors,errors
  print('OK')
  b.close()

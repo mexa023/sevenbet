@@ -2,6 +2,13 @@
 
 Versiya — `package.json` dagi `version`, yig‘ilish — Android `versionCode`.
 
+## 1.6 · yig‘ilish 15 — O‘yinlar
+
+- O‘yin endi o‘yin oldi taxtasining o‘zida o‘ynaladi: sarlavha va demo balans ko‘rinib turadi, taxtada holat, o‘yin maydoni va garov, pastda o‘yin tugmalari; yakunda natija taxtada va katta “Yana o‘ynash” tugmasi.
+- 8 ta yangi o‘yin (o‘z nomlari va vektor muqovalari bilan): Oltin tanga, Uch stakan, Yuqori-past, Mina maydoni, Kubik dueli, Karta jangi, Toj va langar, Andar Bahar. Jami 24 ta o‘yin.
+- Yangi o‘yinlar `features/games/titles/` da alohida modullar: `init`, `view`, `move`. Dvigatel ularga `kit` yordamchilarini beradi.
+- Sinov: yangi o‘yinlarning har biri yakunlanadi, Mina maydonida olish (cash out) tekshiriladi.
+
 ## 1.5 · yig‘ilish 14 — Arxitektura
 
 - Marshrutlash: `core/routes.js` xaritasi. Katta `switch` lar (`core/pages.js`, `features/account/pages.js`, `render.js`) bo‘limlar bo‘yicha modullarga bo‘lindi: `account/help`, `inbox`, `access`, `wallet`, `promo`; `sports/pages`, `builder`, `event`; `tickets/pages`, `scanner`; `games/pages`; `settings/pages`; `search/pages`.
